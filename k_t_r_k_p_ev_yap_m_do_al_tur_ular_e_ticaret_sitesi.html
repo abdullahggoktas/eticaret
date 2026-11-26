@@ -1,0 +1,3056 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kıtır Küp — %100 Doğal Ev Yapımı Butik Turşular</title>
+
+  <!-- Google Fonts: Playfair Display (Zarif Serif) & Plus Jakarta Sans (Modern Gövde) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pickle: {
+              DEFAULT: '#1F4E2C',
+              dark: '#15381F',
+              light: '#2D6A3E',
+              soft: '#EBF3ED'
+            },
+            mustard: {
+              DEFAULT: '#D99B26',
+              dark: '#B8801A',
+              light: '#F2C96B',
+              soft: '#FDF6E7'
+            },
+            chili: {
+              DEFAULT: '#C83E2B',
+              dark: '#A42E1E',
+              soft: '#FCECE9'
+            },
+            linen: {
+              DEFAULT: '#FAF7F0',
+              dark: '#F1ECE1',
+              card: '#FFFFFF'
+            },
+            espresso: {
+              DEFAULT: '#24211D',
+              muted: '#5C554C',
+              subtle: '#8A8175'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            boutique: '0 10px 30px -10px rgba(36, 33, 29, 0.08)',
+            'boutique-lg': '0 20px 50px -15px rgba(31, 78, 44, 0.14)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Özel küçük yardımcı animasyonlar ve kaydırma çubuğu incelikleri */
+    body {
+      background-color: #FAF7F0;
+      color: #24211D;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop-in {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Kavanoz malzemesi eklendiğinde nazik beliriş */
+    @keyframes layerFade {
+      0% { opacity: 0; transform: translateY(5px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .jar-layer-anim {
+      animation: layerFade 0.35s ease-out forwards;
+    }
+
+    /* Akordeon yumuşak geçiş */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Keten dokusu hissi veren hafif arka plan deseni */
+    .linen-pattern {
+      background-image: radial-gradient(rgba(31, 78, 44, 0.05) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+  </style>
+</head>
+<body class="font-sans text-espresso bg-linen antialiased overflow-x-hidden selection:bg-mustard/30 selection:text-pickle-dark">
+
+  <!-- =========================================================
+       1. ÜST DUYURU BANDI
+  ========================================================== -->
+  <div class="bg-pickle text-linen text-xs sm:text-sm py-2.5 px-4 border-b border-pickle-dark">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+      <span class="inline-flex items-center gap-1.5 font-medium">
+        <svg class="w-4 h-4 text-mustard shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        500 TL ve üzeri siparişlerde <strong>ücretsiz &amp; kırılma garantili kargo!</strong>
+      </span>
+      <span class="hidden sm:inline text-linen/40">|</span>
+      <span class="inline-flex items-center gap-1.5">
+        İlk siparişte
+        <button id="copyCouponTopBtn" type="button" title="Kodu kopyala"
+          class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-mustard text-espresso font-bold tracking-wide hover:bg-mustard-light transition cursor-pointer">
+          KITIR15
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </button>
+        koduyla <strong>%15 indirim.</strong>
+      </span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. SABİT NAVİGASYON BARI
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-linen/95 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+
+        <!-- Marka Logosu -->
+        <a href="#hero" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-pickle flex items-center justify-center shadow-sm group-hover:bg-pickle-dark transition">
+            <!-- Özel Kıtır Küp Küçük Kavanoz İkonu -->
+            <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
+              <rect x="9" y="5" width="18" height="4" rx="1.5" fill="#D99B26" />
+              <rect x="11" y="9" width="14" height="2.5" fill="#F2C96B" />
+              <rect x="7" y="11.5" width="22" height="20" rx="5.5" fill="#FAF7F0" fill-opacity="0.16" stroke="#FAF7F0" stroke-width="2" />
+              <ellipse cx="14.5" cy="21.5" rx="3.2" ry="6" transform="rotate(-14 14.5 21.5)" fill="#74B45A" />
+              <ellipse cx="21.5" cy="22" rx="3" ry="5.5" transform="rotate(12 21.5 22)" fill="#589842" />
+              <circle cx="18" cy="25.5" r="2.2" fill="#C83E2B" />
+              <path d="M10.5 15.5V25" stroke="#FAF7F0" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.65" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-serif text-xl sm:text-2xl font-bold text-pickle tracking-tight block">Kıtır Küp</span>
+            <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-espresso-subtle font-semibold block -mt-0.5">Doğal Turşu Atölyesi</span>
+          </div>
+        </a>
+
+        <!-- Masaüstü Menü Linkleri -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-espresso-muted">
+          <a href="#urunler" class="hover:text-pickle transition py-1">Turşular</a>
+          <a href="#atolye" class="hover:text-pickle transition py-1 inline-flex items-center gap-1.5">
+            Kendi Kavanozun
+            <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded-full bg-mustard/20 text-mustard-dark">Yeni</span>
+          </a>
+          <a href="#hikayemiz" class="hover:text-pickle transition py-1">Hikayemiz</a>
+          <a href="#yorumlar" class="hover:text-pickle transition py-1">Yorumlar</a>
+          <a href="#sss" class="hover:text-pickle transition py-1">SSS</a>
+        </nav>
+
+        <!-- Arama ve Sepet Aksiyonları -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-1 lg:flex-initial justify-end max-w-md">
+          <!-- Canlı Ürün Arama Çubuğu (Desktop/Tablet) -->
+          <div class="relative hidden sm:block w-48 md:w-56 lg:w-60">
+            <input id="searchInputDesktop" type="search" placeholder="Turşu, biber, pancar ara..."
+              class="w-full pl-9 pr-3 py-2 text-sm bg-white border border-espresso/15 rounded-xl focus:outline-none focus:ring-2 focus:ring-pickle/30 focus:border-pickle placeholder:text-espresso-subtle transition" />
+            <svg class="w-4 h-4 text-espresso-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+          </div>
+
+          <!-- Sepet Butonu -->
+          <button id="openCartBtn" type="button" aria-label="Sepeti aç"
+            class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-pickle text-linen font-semibold text-sm hover:bg-pickle-dark active:scale-[0.98] transition shadow-sm cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline">Sepet</span>
+            <span id="cartBadge"
+              class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-mustard text-espresso text-xs font-extrabold transition-transform">
+              0
+            </span>
+          </button>
+
+          <!-- Mobil Menü Butonu -->
+          <button id="mobileMenuBtn" type="button" aria-label="Menüyü aç"
+            class="lg:hidden p-2.5 rounded-xl bg-white border border-espresso/15 text-espresso hover:bg-linen-dark transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobil Arama ve Açılır Menü -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-espresso/10 space-y-3">
+        <div class="relative sm:hidden">
+          <input id="searchInputMobile" type="search" placeholder="Turşu, biber, pancar ara..."
+            class="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-espresso/15 rounded-xl focus:outline-none focus:ring-2 focus:ring-pickle/30 focus:border-pickle" />
+          <svg class="w-4 h-4 text-espresso-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+          <a href="#urunler" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white border border-espresso/10 text-espresso hover:border-pickle">Turşular</a>
+          <a href="#atolye" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-mustard-soft border border-mustard/30 text-pickle-dark">Kendi Kavanozun ✨</a>
+          <a href="#hikayemiz" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white border border-espresso/10 text-espresso hover:border-pickle">Hikayemiz</a>
+          <a href="#yorumlar" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white border border-espresso/10 text-espresso hover:border-pickle">Yorumlar</a>
+          <a href="#sss" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white border border-espresso/10 text-espresso hover:border-pickle col-span-2">Sıkça Sorulan Sorular</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         3. HERO BÖLÜMÜ
+    ========================================================== -->
+    <section id="hero" class="relative overflow-hidden linen-pattern pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+      <!-- Yumuşak Dekoratif Arka Plan Işıkları -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-mustard/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-pickle/10 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+          <!-- Sol Metin Alanı -->
+          <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pickle-soft border border-pickle/15 text-pickle text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-chili animate-pulse"></span>
+              2026 Sonbahar &amp; Kış Hasadı Kavanozlandı
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.45rem] font-bold text-espresso leading-[1.12] tracking-tight">
+              Kıtırlığıyla Ünlü, <span class="text-pickle italic">%100 Doğal</span> Ev Yapımı Turşular
+            </h1>
+
+            <p class="text-base sm:text-lg text-espresso-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Mevsiminde tarladan toplanan çıtır sebzeleri; Çankırı kaya tuzu, ev yapımı doğal üzüm sirkesi ve şef reçetelerimizle cam kavanozlarda sabırla fermente ediyoruz. Koruyucu yok, yapay asit yok — sadece gerçek Anadolu lezzeti.
+            </p>
+
+            <!-- Ana CTA Butonları -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
+              <a href="#urunler"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-pickle text-linen font-bold text-sm sm:text-base shadow-boutique-lg hover:bg-pickle-dark active:scale-[0.98] transition">
+                Turşuları Keşfet
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+              <a href="#atolye"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-mustard text-espresso font-bold text-sm sm:text-base shadow-boutique hover:bg-mustard-light active:scale-[0.98] transition">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+                Kendi Kavanozunu Tasarla
+              </a>
+            </div>
+
+            <!-- Sosyal Kanıt Mini Barı -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-2 text-xs sm:text-sm text-espresso-muted">
+              <div class="flex items-center gap-1.5">
+                <span class="text-mustard text-base">★★★★★</span>
+                <strong class="text-espresso">4.9/5</strong>
+                <span>(1.420+ Mutlu Müşteri)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-pickle"></span>
+                <span>Aynı Gün Özenli Paketleme</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ Görsel Alan: Butik Turşu Rafı SVG İllüstrasyonu -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative bg-gradient-to-br from-white via-linen to-mustard-soft/70 rounded-[2rem] p-5 sm:p-8 border border-espresso/10 shadow-boutique-lg">
+              <!-- Yüzen Rozet 1 -->
+              <div class="hidden sm:flex items-center gap-2.5 absolute -top-4 -left-4 bg-white px-4 py-2.5 rounded-2xl shadow-boutique border border-espresso/10 animate-float-slow z-10">
+                <span class="w-9 h-9 rounded-xl bg-chili-soft text-chili flex items-center justify-center font-bold text-lg">🌶️</span>
+                <div class="leading-tight">
+                  <div class="text-xs font-bold text-espresso">Kıtırlık Garantisi</div>
+                  <div class="text-[11px] text-espresso-subtle">Taze hasat &amp; soğuk fermantasyon</div>
+                </div>
+              </div>
+
+              <!-- Yüzen Rozet 2 -->
+              <div class="hidden sm:flex items-center gap-2.5 absolute -bottom-4 -right-3 bg-pickle text-linen px-4 py-2.5 rounded-2xl shadow-boutique-lg z-10">
+                <span class="w-8 h-8 rounded-xl bg-mustard text-espresso flex items-center justify-center font-extrabold text-sm">%100</span>
+                <div class="leading-tight">
+                  <div class="text-xs font-bold">Canlı Probiyotik</div>
+                  <div class="text-[11px] text-linen/80">Pastörize edilmemiş doğal tat</div>
+                </div>
+              </div>
+
+              <!-- Hero Kavanoz Üçlüsü SVG Konteyneri (JS ile yüksek detaylı çizilir) -->
+              <div id="heroShowcaseSvg" class="w-full flex items-center justify-center py-2"></div>
+
+              <!-- Ahşap Raf Tabanı -->
+              <div class="h-4 w-full rounded-xl bg-gradient-to-r from-[#8B5E34] via-[#A67444] to-[#7B512B] shadow-md -mt-2 relative overflow-hidden">
+                <div class="absolute inset-0 opacity-20 bg-[repeating-linear-gradient(90deg,transparent,transparent_28px,#24211D_29px)]"></div>
+              </div>
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-espresso-muted">
+                <span class="font-semibold text-pickle">En Çok Sevilen 3'lü Kiler Koleksiyonu</span>
+                <a href="#urunler" class="underline font-bold text-espresso hover:text-pickle">Tüm 10 Çeşidi Gör →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Güven Rozetleri Grid -->
+        <div class="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div class="bg-white/90 backdrop-blur rounded-2xl p-4 sm:p-5 border border-espresso/10 flex items-start gap-3.5 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-pickle-soft text-pickle flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm text-espresso">Doğal Fermantasyon</h3>
+              <p class="text-xs text-espresso-muted mt-0.5">21 gün sabırla olgunlaşan canlı probiyotik kültür</p>
+            </div>
+          </div>
+
+          <div class="bg-white/90 backdrop-blur rounded-2xl p-4 sm:p-5 border border-espresso/10 flex items-start gap-3.5 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-mustard-soft text-mustard-dark flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm text-espresso">Koruyucusuz &amp; Katkısız</h3>
+              <p class="text-xs text-espresso-muted mt-0.5">Sodyum benzoat, renklendirici ve yapay asit içermez</p>
+            </div>
+          </div>
+
+          <div class="bg-white/90 backdrop-blur rounded-2xl p-4 sm:p-5 border border-espresso/10 flex items-start gap-3.5 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-chili-soft text-chili flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm text-espresso">Kırılma Garantili Kargo</h3>
+              <p class="text-xs text-espresso-muted mt-0.5">Özel koruyucu hava kanallı kutuda güvenli teslimat</p>
+            </div>
+          </div>
+
+          <div class="bg-white/90 backdrop-blur rounded-2xl p-4 sm:p-5 border border-espresso/10 flex items-start gap-3.5 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-pickle-soft text-pickle flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm text-espresso">Kaya Tuzu &amp; Ev Sirkesi</h3>
+              <p class="text-xs text-espresso-muted mt-0.5">Mineral zengini Çankırı kaya tuzu ve bağ sirkesi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. ÜRÜN KATALOĞU & FİLTRELEME
+    ========================================================== -->
+    <section id="urunler" class="py-14 sm:py-20 bg-white border-y border-espresso/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Başlık ve Sıralama -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-mustard-dark">Kilerimizden Sofranıza</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Ev Yapımı Turşu Koleksiyonu</h2>
+            <p class="text-sm sm:text-base text-espresso-muted mt-1.5">Her kavanoz siparişiniz için özenle seçilir, taptaze kıtırlığıyla kapınıza ulaşır.</p>
+          </div>
+
+          <div class="flex items-center gap-3 self-start md:self-auto">
+            <label for="sortSelect" class="text-xs sm:text-sm font-semibold text-espresso-muted whitespace-nowrap">Sırala:</label>
+            <select id="sortSelect"
+              class="px-3.5 py-2.5 rounded-xl bg-linen border border-espresso/15 text-sm font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-pickle/30 focus:border-pickle cursor-pointer">
+              <option value="featured">Önerilen</option>
+              <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+              <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+              <option value="spice-desc">Acılık Seviyesi: En Acıdan</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Kategori Filtre Sekmeleri -->
+        <div id="categoryFilters" class="flex flex-wrap items-center gap-2 mb-6">
+          <!-- JS ile dinamik üretilir -->
+        </div>
+
+        <!-- Aktif Arama Bilgisi -->
+        <div id="searchStatusBar" class="hidden mb-6 flex items-center justify-between px-4 py-3 rounded-xl bg-mustard-soft border border-mustard/30 text-sm">
+          <span>"<strong id="searchQueryText"></strong>" için <strong id="searchCountText">0</strong> ürün bulundu.</span>
+          <button id="clearSearchBtn" type="button" class="font-bold text-chili hover:underline cursor-pointer">Aramayı Temizle</button>
+        </div>
+
+        <!-- Ürün Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Ürün kartları JS ile oluşturulur -->
+        </div>
+
+        <!-- Sonuç Bulunamadı Durumu -->
+        <div id="emptyCatalogState" class="hidden text-center py-14 px-6 rounded-3xl bg-linen border border-dashed border-espresso/20">
+          <div class="text-4xl mb-3">🥒</div>
+          <h3 class="font-serif text-xl font-bold text-espresso">Aradığınız kriterde turşu bulunamadı</h3>
+          <p class="text-sm text-espresso-muted mt-1 mb-5">Farklı bir kategori seçebilir veya kendi özel karışık kavanozunuzu tasarlayabilirsiniz.</p>
+          <button id="resetFiltersBtn" type="button" class="px-5 py-2.5 rounded-xl bg-pickle text-linen text-sm font-bold hover:bg-pickle-dark transition cursor-pointer">
+            Tüm Turşuları Göster
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. İNTERAKTİF "KENDİ KARIŞIK KAVANOZUNU HAZIRLA" ATÖLYESİ
+    ========================================================== -->
+    <section id="atolye" class="py-16 sm:py-24 bg-linen linen-pattern relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mustard/20 text-mustard-dark text-xs font-bold uppercase tracking-widest">
+            ✨ İnteraktif Turşu Atölyesi
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-espresso mt-3">
+            Kendi Karışık Kavanozunu Hazırla
+          </h2>
+          <p class="text-sm sm:text-base text-espresso-muted mt-2.5">
+            Sevdiğin sebzeleri, sirke veya limon suyunu ve acılık ayarını seç; ustalarımız kavanozunu tam istediğin gibi senin adına kursun.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-[2rem] border border-espresso/10 shadow-boutique-lg p-5 sm:p-8 lg:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+            <!-- Sol Taraf: Canlı Kavanoz Önizleme Paneli -->
+            <div class="lg:col-span-5 lg:sticky lg:top-24">
+              <div class="rounded-3xl bg-gradient-to-b from-linen to-mustard-soft/60 border border-espresso/10 p-6 flex flex-col items-center text-center relative overflow-hidden">
+                <div class="w-full flex items-center justify-between text-xs font-bold mb-2">
+                  <span class="px-2.5 py-1 rounded-full bg-white text-pickle border border-pickle/15" id="builderSizeTag">1 kg Cam Kavanoz</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white text-espresso-muted border border-espresso/10" id="builderSpiceTag">Orta Acılı</span>
+                </div>
+
+                <!-- Canlı SVG Kavanoz Konteyneri -->
+                <div id="customJarPreview" class="w-60 h-72 sm:w-64 sm:h-80 flex items-center justify-center my-2">
+                  <!-- JS ile anlık güncellenir -->
+                </div>
+
+                <!-- Seçili İçerik Özeti -->
+                <div class="w-full bg-white/90 rounded-2xl p-4 border border-espresso/10 text-left space-y-2 mt-2">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-espresso-subtle font-semibold">Kurulum Suyu:</span>
+                    <span id="summaryBrine" class="font-bold text-espresso">Ev Yapımı Üzüm Sirkesi</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-2 text-xs">
+                    <span class="text-espresso-subtle font-semibold shrink-0">Malzemeler:</span>
+                    <span id="summaryIngredients" class="font-bold text-pickle text-right">Kornişon, Havuç, Sarımsak</span>
+                  </div>
+                  <div class="pt-2 border-t border-espresso/10 flex items-center justify-between">
+                    <div>
+                      <span class="text-[11px] text-espresso-subtle block">Özel Kavanoz Fiyatı</span>
+                      <span id="customJarPrice" class="font-serif text-2xl font-extrabold text-pickle">215 TL</span>
+                    </div>
+                    <button id="addCustomJarBtn" type="button"
+                      class="px-5 py-3 rounded-xl bg-pickle text-linen font-bold text-sm hover:bg-pickle-dark active:scale-[0.98] transition shadow-md cursor-pointer">
+                      Özel Kavanozumu Sepete Ekle
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sağ Taraf: Adım Adım Özelleştirme Kontrolleri -->
+            <div class="lg:col-span-7 space-y-7">
+
+              <!-- Adım 1: Kavanoz Boyutu -->
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="font-serif text-lg font-bold text-espresso flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-pickle text-linen text-xs font-sans font-bold flex items-center justify-center">1</span>
+                    Kavanoz Boyutunu Seç
+                  </h3>
+                </div>
+                <div id="builderSizeOptions" class="grid grid-cols-2 gap-3">
+                  <!-- JS ile üretilir -->
+                </div>
+              </div>
+
+              <!-- Adım 2: Kurulum Suyu -->
+              <div>
+                <h3 class="font-serif text-lg font-bold text-espresso flex items-center gap-2 mb-3">
+                  <span class="w-6 h-6 rounded-full bg-pickle text-linen text-xs font-sans font-bold flex items-center justify-center">2</span>
+                  Kurulum Suyu Tercihin
+                </h3>
+                <div id="builderBrineOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <!-- JS ile üretilir -->
+                </div>
+              </div>
+
+              <!-- Adım 3: Acılık Seviyesi -->
+              <div>
+                <h3 class="font-serif text-lg font-bold text-espresso flex items-center gap-2 mb-3">
+                  <span class="w-6 h-6 rounded-full bg-pickle text-linen text-xs font-sans font-bold flex items-center justify-center">3</span>
+                  Acılık Seviyesi
+                </h3>
+                <div id="builderSpiceOptions" class="grid grid-cols-3 gap-3">
+                  <!-- JS ile üretilir -->
+                </div>
+              </div>
+
+              <!-- Adım 4: Malzeme Seçimi (En fazla 4) -->
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="font-serif text-lg font-bold text-espresso flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-pickle text-linen text-xs font-sans font-bold flex items-center justify-center">4</span>
+                    Kavanoz Malzemelerini Seç
+                  </h3>
+                  <span id="ingredientCounterBadge" class="px-3 py-1 rounded-full bg-pickle-soft text-pickle text-xs font-bold">
+                    3 / 4 Seçildi
+                  </span>
+                </div>
+                <p class="text-xs text-espresso-muted mb-3">En az 1, en fazla 4 malzeme seçebilirsin. Seçtiklerin yan taraftaki cam kavanoza katman katman yerleşir.</p>
+                <div id="builderIngredientOptions" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <!-- JS ile üretilir -->
+                </div>
+              </div>
+
+              <!-- İsteğe Bağlı Kavanoz Etiketi -->
+              <div class="bg-linen rounded-2xl p-4 border border-espresso/10">
+                <label for="customLabelInput" class="block text-xs font-bold text-espresso mb-1.5">
+                  Kavanoz Etiketine İsim Yaz (İsteğe Bağlı — Hediye İçin Harika!)
+                </label>
+                <input id="customLabelInput" type="text" maxlength="22" placeholder="Örn: Zeynep'in Kış Kavanozu"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:ring-2 focus:ring-pickle/30 focus:border-pickle" />
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. ÜRETİM HİKAYEMİZ / FARKIMIZ BÖLÜMÜ
+    ========================================================== -->
+    <section id="hikayemiz" class="py-16 sm:py-24 bg-pickle text-linen relative overflow-hidden">
+      <div class="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-mustard/10 rounded-full blur-3xl"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-mustard">Kıtır Küp Manifestosu</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 leading-tight">
+              Anneanne Kilerinden Gelen Sabır, Modern Hijyenle Buluşuyor
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm sm:text-base text-linen/80 leading-relaxed">
+              Endüstriyel fabrikalarda saatler içinde yapay asitle yumuşatılan turşulara karşı, biz doğanın kendi ritmine güveniyoruz. Her kavanoz elle dizilir, doğal fermantasyonla canlı kalır.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Süreç Kartı -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Kart 1 -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/15 hover:bg-white/15 transition">
+            <div class="w-12 h-12 rounded-2xl bg-mustard text-espresso flex items-center justify-center font-serif font-extrabold text-xl mb-5">01</div>
+            <h3 class="font-serif text-xl font-bold mb-2">Mevsiminde Hasat</h3>
+            <p class="text-sm text-linen/80 leading-relaxed">
+              Bursa'nın kornişonu, Bursa ve Çanakkale'nin yeşil domatesi, Gaziantep'in cin biberi tam olgunluk gününde sabah serinliğinde toplanır.
+            </p>
+          </div>
+
+          <!-- Kart 2 -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/15 hover:bg-white/15 transition">
+            <div class="w-12 h-12 rounded-2xl bg-mustard text-espresso flex items-center justify-center font-serif font-extrabold text-xl mb-5">02</div>
+            <h3 class="font-serif text-xl font-bold mb-2">Çankırı Kaya Tuzu</h3>
+            <p class="text-sm text-linen/80 leading-relaxed">
+              Rafine iyotlu sofra tuzu turşuyu eritir. Biz yalnızca doğal mineralli Çankırı kaya tuzu kullanarak o meşhur kıtırlığı koruruz.
+            </p>
+          </div>
+
+          <!-- Kart 3 -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/15 hover:bg-white/15 transition">
+            <div class="w-12 h-12 rounded-2xl bg-mustard text-espresso flex items-center justify-center font-serif font-extrabold text-xl mb-5">03</div>
+            <h3 class="font-serif text-xl font-bold mb-2">Ev Yapımı Üzüm Sirkesi</h3>
+            <p class="text-sm text-linen/80 leading-relaxed">
+              Kendi anasıyla meşe ve cam damacanalarda olgunlaşan aromatik bağ üzümü sirkemiz, genzi yakmadan derin bir lezzet bırakır.
+            </p>
+          </div>
+
+          <!-- Kart 4 -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 border border-white/15 hover:bg-white/15 transition">
+            <div class="w-12 h-12 rounded-2xl bg-mustard text-espresso flex items-center justify-center font-serif font-extrabold text-xl mb-5">04</div>
+            <h3 class="font-serif text-xl font-bold mb-2">Güvenli Cam Paketleme</h3>
+            <p class="text-sm text-linen/80 leading-relaxed">
+              Sızdırmaz vakum kapaklı cam kavanozlarımızı darbe emici hava kanallı kılıflara sarıyor, %100 kırılma garantisiyle yolluyoruz.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. MÜŞTERİ YORUMLARI VE SIKÇA SORULAN SORULAR
+    ========================================================== -->
+    <section id="yorumlar" class="py-16 sm:py-24 bg-white border-b border-espresso/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Müşteri Yorumları -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-mustard-dark">Sofralardan Gelen Sesler</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1.5">Müşterilerimiz Ne Diyor?</h2>
+          <p class="text-sm sm:text-base text-espresso-muted mt-2">Türkiye'nin 81 iline ulaşan binlerce kavanozdan gerçek değerlendirmeler.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+          <article class="bg-linen rounded-3xl p-6 border border-espresso/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-mustard text-sm tracking-wider">★★★★★</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-pickle-soft text-pickle">Doğrulanmış Sipariş</span>
+              </div>
+              <p class="text-sm text-espresso leading-relaxed">
+                "Kornişonların kıtırlığına inanamadım! Yıllardır marketten aldığım yumuşak turşulardan sonra resmen çocukluğumdaki anneanne turşusuna kavuştum. Paketleme de tank gibiydi, tek damla sızmamış."
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-espresso/10 flex items-center justify-between">
+              <div>
+                <div class="font-bold text-sm text-espresso">Selin Karahan</div>
+                <div class="text-xs text-espresso-subtle">İstanbul • Kıtır Kornişon Turşusu</div>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-pickle text-linen font-serif font-bold flex items-center justify-center text-sm">SK</span>
+            </div>
+          </article>
+
+          <article class="bg-linen rounded-3xl p-6 border border-espresso/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-mustard text-sm tracking-wider">★★★★★</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-pickle-soft text-pickle">Doğrulanmış Sipariş</span>
+              </div>
+              <p class="text-sm text-espresso leading-relaxed">
+                "Kendi kavanozumu hazırla bölümünden bol sarımsaklı, yeşil domatesli ve cin biberli 2 kg kavanoz yaptırdım. Üstüne adımı bile yazmışlar! Kuru fasulyenin yanına şahane gitti."
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-espresso/10 flex items-center justify-between">
+              <div>
+                <div class="font-bold text-sm text-espresso">Murat Demirtaş</div>
+                <div class="text-xs text-espresso-subtle">Ankara • Özel Karışık Kavanoz</div>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-mustard text-espresso font-serif font-bold flex items-center justify-center text-sm">MD</span>
+            </div>
+          </article>
+
+          <article class="bg-linen rounded-3xl p-6 border border-espresso/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-mustard text-sm tracking-wider">★★★★★</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-pickle-soft text-pickle">Doğrulanmış Sipariş</span>
+              </div>
+              <p class="text-sm text-espresso leading-relaxed">
+                "Mor lahana probiyotik turşusu ve kırmızı pancar turşusu bağırsak dostu ve inanılmaz lezzetli. Genzi yakmayan o dengeli ev sirkesi tadı her kaşıkta belli oluyor. 3'lü seti anneme de aldım."
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-espresso/10 flex items-center justify-between">
+              <div>
+                <div class="font-bold text-sm text-espresso">Ayşe Nur Yılmaz</div>
+                <div class="text-xs text-espresso-subtle">İzmir • 3'lü Büyük Tadım Seti</div>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-chili text-linen font-serif font-bold flex items-center justify-center text-sm">AY</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sıkça Sorulan Sorular (Akordeon) -->
+        <div id="sss" class="max-w-3xl mx-auto pt-4">
+          <div class="text-center mb-8">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-pickle">Merak Edilenler</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1.5">Sıkça Sorulan Sorular</h2>
+          </div>
+
+          <div id="faqContainer" class="space-y-3">
+            <!-- JS ile akordeon öğeleri oluşturulur -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       11. ALT BİLGİ (FOOTER)
+  ========================================================== -->
+  <footer class="bg-espresso text-linen/85 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+        <!-- Marka Özeti -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-pickle flex items-center justify-center">
+              <span class="text-xl">🥒</span>
+            </div>
+            <div>
+              <span class="font-serif text-2xl font-bold text-linen block">Kıtır Küp</span>
+              <span class="text-[11px] uppercase tracking-[0.18em] text-mustard font-semibold block -mt-0.5">Doğal Turşu Atölyesi</span>
+            </div>
+          </div>
+          <p class="text-sm text-linen/70 leading-relaxed">
+            Geleneksel Anadolu turşuculuğunu katkısız, doğal fermantasyon ilkeleriyle günümüz sofralarına taşıyan butik lezzet atölyesi.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs">🛡️ %100 Güvenli Ödeme</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs">📦 Kırılma Garantili</span>
+          </div>
+        </div>
+
+        <!-- Hızlı Bağlantılar -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-serif text-base font-bold text-linen">Keşfet</h4>
+          <ul class="space-y-2 text-sm text-linen/70">
+            <li><a href="#urunler" class="hover:text-mustard transition">Tüm Turşular</a></li>
+            <li><a href="#atolye" class="hover:text-mustard transition">Kendi Kavanozun</a></li>
+            <li><a href="#hikayemiz" class="hover:text-mustard transition">Üretim Hikayemiz</a></li>
+            <li><a href="#yorumlar" class="hover:text-mustard transition">Müşteri Yorumları</a></li>
+            <li><a href="#sss" class="hover:text-mustard transition">Sıkça Sorulan Sorular</a></li>
+          </ul>
+        </div>
+
+        <!-- İletişim -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-serif text-base font-bold text-linen">İletişim &amp; Atölye</h4>
+          <ul class="space-y-2.5 text-sm text-linen/70">
+            <li class="flex items-start gap-2">
+              <span class="text-mustard">📍</span>
+              <span>Bağlarbaşı Mah. Kiler Sok. No: 14, Nilüfer / Bursa</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-mustard">📞</span>
+              <span>0850 304 54 87 (Hafta içi 09:00 - 18:00)</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-mustard">✉️</span>
+              <span>merhaba@kitirkup.com.tr</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bülten Aboneliği -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-serif text-base font-bold text-linen">Kiler Bültenine Katıl</h4>
+          <p class="text-sm text-linen/70">Yeni mevsim hasatlarından ve %15 indirim fırsatlarından ilk sen haberdar ol.</p>
+          <form id="newsletterForm" class="space-y-2.5">
+            <input id="newsletterEmail" type="email" required placeholder="E-posta adresiniz"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-linen placeholder:text-linen/45 focus:outline-none focus:ring-2 focus:ring-mustard" />
+            <button type="submit"
+              class="w-full py-2.5 rounded-xl bg-mustard text-espresso font-bold text-sm hover:bg-mustard-light transition cursor-pointer">
+              Abone Ol
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-linen/50">
+        <p>© 2026 Kıtır Küp Doğal Gıda &amp; Fermantasyon Atölyesi. Tüm hakları saklıdır.</p>
+        <p>Doğal fermantasyon sevgi ve sabır ister 🥒</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       5. ÜRÜN DETAY MODALI
+  ========================================================== -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-espresso/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-espresso/10 animate-pop-in relative">
+      <button id="closeProductModalBtn" type="button" aria-label="Kapat"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-linen text-espresso hover:bg-linen-dark flex items-center justify-center transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="productModalBody" class="p-5 sm:p-8">
+        <!-- JS ile doldurulur -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       9. İNTERAKTİF ALIŞVERİŞ SEPETİ (YANDAN AÇILAN ÇEKMECE)
+  ========================================================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-espresso/55 backdrop-blur-sm transition-opacity">
+    <aside id="cartDrawer"
+      class="fixed top-0 right-0 h-full w-full max-w-md bg-linen shadow-2xl flex flex-col translate-x-full transition-transform duration-300">
+
+      <!-- Sepet Başlığı -->
+      <div class="px-5 py-4 bg-white border-b border-espresso/10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="font-serif text-xl font-bold text-espresso">Sepetim</span>
+          <span id="cartDrawerCount" class="px-2.5 py-0.5 rounded-full bg-pickle-soft text-pickle text-xs font-bold">0 ürün</span>
+        </div>
+        <button id="closeCartBtn" type="button" aria-label="Sepeti kapat"
+          class="w-9 h-9 rounded-full bg-linen text-espresso hover:bg-linen-dark flex items-center justify-center transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 500 TL Ücretsiz Kargo İlerleme Çubuğu -->
+      <div class="px-5 py-3 bg-pickle-soft/70 border-b border-pickle/10">
+        <div class="flex items-center justify-between text-xs font-semibold text-pickle-dark mb-1.5">
+          <span id="shippingProgressText">Ücretsiz kargo için 500 TL daha ekleyin</span>
+          <span id="shippingProgressPct">0%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-white overflow-hidden border border-pickle/10">
+          <div id="shippingProgressBar" class="h-full bg-pickle rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Sepet Ürün Listesi -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+        <!-- JS ile doldurulur -->
+      </div>
+
+      <!-- Kupon & Özet Alt Paneli -->
+      <div id="cartFooter" class="bg-white border-t border-espresso/10 p-5 space-y-4">
+        <!-- Kupon Kodu Alanı -->
+        <div>
+          <div class="flex gap-2">
+            <input id="couponInput" type="text" placeholder="Kupon kodu (Örn: KITIR15)"
+              class="flex-1 px-3.5 py-2 rounded-xl bg-linen border border-espresso/15 text-sm uppercase font-semibold placeholder:normal-case placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-pickle/30" />
+            <button id="applyCouponBtn" type="button"
+              class="px-4 py-2 rounded-xl bg-espresso text-linen text-xs font-bold hover:bg-pickle transition cursor-pointer">
+              Uygula
+            </button>
+          </div>
+          <div id="couponFeedback" class="text-xs mt-1.5 hidden"></div>
+        </div>
+
+        <!-- Fiyat Hesaplama -->
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-espresso-muted">
+            <span>Ara Toplam</span>
+            <span id="cartSubtotal" class="font-semibold text-espresso">0 TL</span>
+          </div>
+          <div id="cartDiscountRow" class="hidden flex justify-between text-pickle font-semibold">
+            <span class="inline-flex items-center gap-1.5">
+              İndirim (KITIR15 - %15)
+              <button id="removeCouponBtn" type="button" class="text-[11px] text-chili underline cursor-pointer">Kaldır</button>
+            </span>
+            <span id="cartDiscountAmount">-0 TL</span>
+          </div>
+          <div class="flex justify-between text-espresso-muted">
+            <span>Kargo (Kırılma Garantili)</span>
+            <span id="cartShipping" class="font-semibold text-espresso">49 TL</span>
+          </div>
+          <div class="pt-2.5 mt-1 border-t border-espresso/10 flex justify-between items-center">
+            <span class="font-bold text-espresso">Genel Toplam</span>
+            <span id="cartTotal" class="font-serif text-2xl font-extrabold text-pickle">0 TL</span>
+          </div>
+        </div>
+
+        <button id="openCheckoutBtn" type="button"
+          class="w-full py-3.5 rounded-2xl bg-pickle text-linen font-bold text-sm sm:text-base hover:bg-pickle-dark active:scale-[0.99] transition shadow-md cursor-pointer">
+          Siparişi Tamamla →
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       10. SİPARİŞ TAMAMLAMA (CHECKOUT) MODALI
+  ========================================================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-espresso/65 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-espresso/10 animate-pop-in relative">
+      <button id="closeCheckoutModalBtn" type="button" aria-label="Kapat"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-linen text-espresso hover:bg-linen-dark flex items-center justify-center transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Form Görünümü -->
+      <div id="checkoutFormView" class="p-6 sm:p-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-mustard-dark">Güvenli Teslimat</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-1 mb-5">Siparişi Tamamla</h2>
+
+        <!-- Sipariş Mini Özeti -->
+        <div class="bg-linen rounded-2xl p-4 border border-espresso/10 mb-6">
+          <div class="flex items-center justify-between text-sm font-bold text-espresso mb-2">
+            <span>Sipariş Özeti</span>
+            <span id="checkoutSummaryTotal" class="font-serif text-lg text-pickle">0 TL</span>
+          </div>
+          <div id="checkoutSummaryList" class="text-xs text-espresso-muted space-y-1 max-h-28 overflow-y-auto"></div>
+        </div>
+
+        <form id="checkoutForm" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="coName" class="block text-xs font-bold text-espresso mb-1">Ad Soyad *</label>
+              <input id="coName" type="text" required placeholder="Örn: Elif Kaya"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-linen/60 border border-espresso/15 text-sm focus:outline-none focus:ring-2 focus:ring-pickle/30 focus:bg-white" />
+            </div>
+            <div>
+              <label for="coPhone" class="block text-xs font-bold text-espresso mb-1">Telefon Numarası *</label>
+              <input id="coPhone" type="tel" required placeholder="05XX XXX XX XX"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-linen/60 border border-espresso/15 text-sm focus:outline-none focus:ring-2 focus:ring-pickle/30 focus:bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label for="coAddress" class="block text-xs font-bold text-espresso mb-1">Teslimat Adresi (İl / İlçe / Açık Adres) *</label>
+            <textarea id="coAddress" rows="3" required placeholder="Mahalle, sokak, bina no, daire no ve ilçe/il bilgisi..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-linen/60 border border-espresso/15 text-sm focus:outline-none focus:ring-2 focus:ring-pickle/30 focus:bg-white"></textarea>
+          </div>
+
+          <div>
+            <label for="coNote" class="block text-xs font-bold text-espresso mb-1">Kargo / Hediye Notu (İsteğe Bağlı)</label>
+            <input id="coNote" type="text" placeholder="Örn: Zili çalmadan arayabilirsiniz / Hediye paketi olsun"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-linen/60 border border-espresso/15 text-sm focus:outline-none focus:ring-2 focus:ring-pickle/30 focus:bg-white" />
+          </div>
+
+          <!-- Ödeme Yöntemi -->
+          <div>
+            <span class="block text-xs font-bold text-espresso mb-2">Ödeme Yöntemi *</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-pickle bg-pickle-soft/50 cursor-pointer payment-option-card">
+                <input type="radio" name="paymentMethod" value="card" checked class="accent-pickle w-4 h-4" />
+                <div>
+                  <div class="text-sm font-bold text-espresso">Kredi / Banka Kartı</div>
+                  <div class="text-[11px] text-espresso-muted">256-bit SSL ile güvenli ödeme</div>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-espresso/15 bg-white cursor-pointer payment-option-card">
+                <input type="radio" name="paymentMethod" value="cod" class="accent-pickle w-4 h-4" />
+                <div>
+                  <div class="text-sm font-bold text-espresso">Kapıda Ödeme</div>
+                  <div class="text-[11px] text-espresso-muted">Nakit veya kapıda kredi kartı</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Kart Bilgileri (Demo Güvenli Alan) -->
+          <div id="cardFieldsBox" class="p-4 rounded-2xl bg-linen border border-espresso/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-espresso">Kart Bilgileri</span>
+              <span class="text-[11px] text-pickle font-semibold">🔒 Şifreli İşlem</span>
+            </div>
+            <input id="coCardNumber" type="text" maxlength="19" placeholder="Kart Numarası (Örn: 4543 •••• •••• 1234)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:ring-2 focus:ring-pickle/30" />
+            <div class="grid grid-cols-2 gap-3">
+              <input id="coCardExp" type="text" maxlength="5" placeholder="AA/YY"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:ring-2 focus:ring-pickle/30" />
+              <input id="coCardCvv" type="text" maxlength="3" placeholder="CVV"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:ring-2 focus:ring-pickle/30" />
+            </div>
+          </div>
+
+          <div id="checkoutError" class="hidden px-4 py-2.5 rounded-xl bg-chili-soft text-chili text-xs font-bold"></div>
+
+          <button type="submit"
+            class="w-full py-3.5 rounded-2xl bg-pickle text-linen font-bold text-base hover:bg-pickle-dark active:scale-[0.99] transition shadow-boutique-lg cursor-pointer">
+            Siparişi Onayla
+          </button>
+        </form>
+      </div>
+
+      <!-- Sipariş Başarılı Ekranı -->
+      <div id="checkoutSuccessView" class="hidden p-7 sm:p-10 text-center space-y-5">
+        <div class="w-20 h-20 rounded-full bg-pickle-soft text-pickle flex items-center justify-center mx-auto">
+          <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-mustard-soft text-mustard-dark text-xs font-extrabold tracking-wide mb-2">
+            SİPARİŞİNİZ ALINDI!
+          </span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">Afiyetle Kıtırdatmaya Hazır Olun!</h3>
+          <p class="text-sm text-espresso-muted mt-2 max-w-md mx-auto">
+            Kavanozlarınız atölyemizde özenle paketlenip kırılma garantili kutularla kargoya teslim edilecek.
+          </p>
+        </div>
+
+        <div class="bg-linen rounded-2xl p-5 border border-espresso/10 text-sm max-w-md mx-auto space-y-2 text-left">
+          <div class="flex justify-between">
+            <span class="text-espresso-subtle">Sipariş Numarası:</span>
+            <strong id="orderNumberDisplay" class="text-pickle font-extrabold">#KK-2026-0000</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-espresso-subtle">Alıcı:</span>
+            <strong id="orderCustomerDisplay" class="text-espresso">-</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-espresso-subtle">Ödeme Yöntemi:</span>
+            <strong id="orderPaymentDisplay" class="text-espresso">-</strong>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-espresso/10">
+            <span class="text-espresso-subtle">Ödenen Tutar:</span>
+            <strong id="orderTotalDisplay" class="font-serif text-lg text-pickle">0 TL</strong>
+          </div>
+        </div>
+
+        <button id="finishOrderBtn" type="button"
+          class="px-8 py-3.5 rounded-2xl bg-pickle text-linen font-bold text-sm hover:bg-pickle-dark transition cursor-pointer">
+          Alışverişe Devam Et
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirim Konteyneri -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- =========================================================
+       UYGULAMA JAVASCRIPT MİMARİSİ
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. SABİTLER & VERİ MODELİ
+      ---------------------------------------------------------- */
+      const FREE_SHIPPING_THRESHOLD = 500;
+      const SHIPPING_COST = 49;
+      const VALID_COUPON = 'KITIR15';
+      const COUPON_RATE = 0.15;
+      const STORAGE_KEY = 'kitir_kup_cart_v1';
+
+      // Kategoriler
+      const CATEGORIES = [
+        { id: 'all', label: 'Tümü' },
+        { id: 'klasikler', label: 'Klasikler' },
+        { id: 'aci', label: 'Acı Severler' },
+        { id: 'ozel', label: 'Özel Fermantasyon' },
+        { id: 'sular', label: 'Turşu Suları' },
+        { id: 'setler', label: 'Tadım Setleri' }
+      ];
+
+      // 10 Zengin Butik Turşu Ürünü
+      const PRODUCTS = [
+        {
+          id: 'kornison',
+          name: 'Kıtır Kornişon Salatalık Turşusu',
+          shortLabel: 'Kıtır Kornişon',
+          category: 'klasikler',
+          badges: [
+            { text: 'Çok Satan', tone: 'mustard' },
+            { text: 'Kıtır Garanti', tone: 'pickle' }
+          ],
+          spiceLevel: 0,
+          spiceText: 'Acısız',
+          rating: 4.9,
+          reviews: 342,
+          visualType: 'kornison',
+          sizes: [
+            { label: '500g', price: 115 },
+            { label: '1 kg', price: 195 },
+            { label: '2 kg', price: 355 }
+          ],
+          description: 'Bursa tarlalarından sabah toplanan ince kabuklu 1 numara kornişonlar, bol sarımsak ve taze dereotu ile kıtırlığını kaybetmeden fermente edildi.',
+          ingredients: 'Taze kornişon salatalık, içme suyu, Çankırı kaya tuzu, ev yapımı üzüm sirkesi, Taşköprü sarımsağı, taze dereotu, kişniş tohumu, nohut.',
+          fermentation: '21 gün soğuk doğal laktik fermantasyon (pastörize edilmemiştir).',
+          pairing: 'Kuru fasulye-pilav, ev yapımı burger, ızgara köfte ve soğuk sandviçlerin vazgeçilmezi.',
+          storage: 'Serin ve güneş görmeyen yerde 6 ay; kapak açıldıktan sonra buzdolabında kendi suyunda 2 ay tazeliğini korur.'
+        },
+        {
+          id: 'jalapeno',
+          name: 'Acı Jalapeno & Cin Biber Turşusu',
+          shortLabel: 'Jalapeno & Cin',
+          category: 'aci',
+          badges: [
+            { text: 'Çok Acı', tone: 'chili' },
+            { text: 'Çok Satan', tone: 'mustard' }
+          ],
+          spiceLevel: 3,
+          spiceText: 'Çok Acı',
+          rating: 4.9,
+          reviews: 218,
+          visualType: 'jalapeno',
+          sizes: [
+            { label: '500g', price: 125 },
+            { label: '1 kg', price: 215 },
+            { label: '2 kg', price: 385 }
+          ],
+          description: 'Etli yeşil jalapeno dilimleri ile Gaziantep’in ateşli kırmızı cin biberlerinin aromatik sirke içinde buluştuğu cesur bir lezzet.',
+          ingredients: 'Jalapeno biber, kırmızı cin biber, ev yapımı üzüm sirkesi, Çankırı kaya tuzu, sarımsak, defne yaprağı, tane karabiber.',
+          fermentation: '18 gün geleneksel kaya tuzlu sirke fermantasyonu.',
+          pairing: 'Lahmacun, tantuni, acılı pizza, taco ve et yemeklerinin yanında ateşli bir eşlikçi.',
+          storage: 'Oda sıcaklığında serin dolapta saklanabilir; açıldıktan sonra buzdolabında muhafaza ediniz.'
+        },
+        {
+          id: 'karisik',
+          name: 'Karışık Anadolu Turşusu',
+          shortLabel: 'Karışık Anadolu',
+          category: 'klasikler',
+          badges: [
+            { text: 'Aile Favorisi', tone: 'pickle' }
+          ],
+          spiceLevel: 1,
+          spiceText: 'Hafif Acı',
+          rating: 4.8,
+          reviews: 276,
+          visualType: 'karisik',
+          sizes: [
+            { label: '500g', price: 110 },
+            { label: '1 kg', price: 185 },
+            { label: '2 kg', price: 335 }
+          ],
+          description: 'Her çatalda farklı bir çıtırtı: Kornişon, tatlı havuç, beyaz lahana, karnabahar, yeşil domates ve hafif acı biberin dengeli uyumu.',
+          ingredients: 'Beyaz lahana, havuç, kornişon, karnabahar, yeşil domates, sivri biber, sarımsak, maydanoz, kaya tuzu, üzüm sirkesi.',
+          fermentation: '24 gün yavaş olgunlaştırılmış geleneksel Anadolu kurulumu.',
+          pairing: 'Tüm tencere yemekleri, mercimek çorbası, nohut ve ev pilavlarıyla mükemmel uyum sağlar.',
+          storage: 'Kapak açıldıktan sonra sebzeler suyun altında kalacak şekilde buzdolabında saklayınız.'
+        },
+        {
+          id: 'biber-dolma',
+          name: 'Biber Dolma Turşusu',
+          shortLabel: 'Biber Dolma',
+          category: 'ozel',
+          badges: [
+            { text: 'El Emeği', tone: 'mustard' },
+            { text: 'Özel Seri', tone: 'pickle' }
+          ],
+          spiceLevel: 1,
+          spiceText: 'Hafif Acı',
+          rating: 4.9,
+          reviews: 129,
+          visualType: 'dolma',
+          sizes: [
+            { label: '500g', price: 145 },
+            { label: '1 kg', price: 245 },
+            { label: '2 kg', price: 445 }
+          ],
+          description: 'İncecik kıyılmış beyaz lahana, havuç, maydanoz ve sarımsak harcıyla tek tek elde doldurulmuş çıtır sarı dolmalık biberler.',
+          ingredients: 'Sarı dolmalık biber, ince kıyım lahana, rendelenmiş havuç, maydanoz, sarımsak, limon tuzu yerine taze limon suyu, kaya tuzu, elma sirkesi.',
+          fermentation: '28 gün kontrollü serin mahzen fermantasyonu.',
+          pairing: 'Kahvaltı sofralarından akşam mezelerine, özellikle zeytinyağlılar ve ızgaraların yanında şölen yaratır.',
+          storage: 'Açıldıktan sonra buzdolabında 45 gün boyunca ilk günkü kıtırlığını korur.'
+        },
+        {
+          id: 'mor-lahana',
+          name: 'Mor Lahana Probiyotik Turşusu',
+          shortLabel: 'Mor Lahana',
+          category: 'ozel',
+          badges: [
+            { text: 'Probiyotik', tone: 'pickle' },
+            { text: 'Şefin Seçimi', tone: 'mustard' }
+          ],
+          spiceLevel: 0,
+          spiceText: 'Acısız',
+          rating: 5.0,
+          reviews: 194,
+          visualType: 'mor_lahana',
+          sizes: [
+            { label: '500g', price: 105 },
+            { label: '1 kg', price: 175 },
+            { label: '2 kg', price: 315 }
+          ],
+          description: 'Doğal elma sirkesi ve kaya tuzuyla kendi yakut rengini salan, bağırsak dostu canlı bakteriler açısından zengin ferahlatıcı mor lahana.',
+          ingredients: 'Taze mor lahana, doğal ev yapımı elma sirkesi, Çankırı kaya tuzu, sarımsak, taze limon dilimleri.',
+          fermentation: '15 gün canlı probiyotik laktik asit fermantasyonu.',
+          pairing: 'Yeşil salatalar, balık ızgara, humus kaseleri ve avokadolu tostların üzerine çok yakışır.',
+          storage: 'Canlı kültür içerdiği için teslim aldıktan sonra buzdolabında saklanması önerilir.'
+        },
+        {
+          id: 'pancar',
+          name: 'Kırmızı Pancar & Sarımsak Turşusu',
+          shortLabel: 'Kırmızı Pancar',
+          category: 'ozel',
+          badges: [
+            { text: 'Probiyotik', tone: 'pickle' },
+            { text: 'Antioksidan', tone: 'chili' }
+          ],
+          spiceLevel: 0,
+          spiceText: 'Acısız',
+          rating: 4.9,
+          reviews: 168,
+          visualType: 'pancar',
+          sizes: [
+            { label: '500g', price: 115 },
+            { label: '1 kg', price: 190 },
+            { label: '2 kg', price: 345 }
+          ],
+          description: 'Hafif diri bırakılarak dilimlenmiş tatlı kırmızı pancarlar, aromatik sarımsak dişleri ve tane karabiberle adeta doğal bir iksir.',
+          ingredients: 'Kırmızı pancar, Taşköprü sarımsağı, ev yapımı üzüm sirkesi, kaya tuzu, tane karabiber, defne yaprağı.',
+          fermentation: '20 gün soğuk fermantasyon; yakut renkli suyu da içilebilir.',
+          pairing: 'Süzme yoğurtlu mezeler, peynir tabakları, et yemekleri ve spor sonrası mineral desteği olarak.',
+          storage: 'Serin yerde 5 ay; açıldıktan sonra buzdolabında 2 ay muhafaza edilebilir.'
+        },
+        {
+          id: 'bamya',
+          name: 'Çıtır Bamya Turşusu',
+          shortLabel: 'Çıtır Bamya',
+          category: 'ozel',
+          badges: [
+            { text: 'Sınırlı Hasat', tone: 'mustard' }
+          ],
+          spiceLevel: 1,
+          spiceText: 'Hafif Acı',
+          rating: 4.8,
+          reviews: 95,
+          visualType: 'bamya',
+          sizes: [
+            { label: '500g', price: 140 },
+            { label: '1 kg', price: 240 },
+            { label: '2 kg', price: 430 }
+          ],
+          description: 'Sümüklendirmeden ustalıkla ayıklanan körpe kınalı bamyalar, taze limon ve bir tutam cin biberle çıtır çıtır bir gurme atıştırmalığa dönüştü.',
+          ingredients: 'Körpe kınalı bamya, taze limon dilimleri, sarımsak, 1 adet cin biber, elma sirkesi, Çankırı kaya tuzu.',
+          fermentation: '18 gün özel limon-sirke dengeli çıtır fermantasyon.',
+          pairing: 'Meze sofraları, ızgara tavuk, bulgur pilavı ve zeytinyağlı tabakların yıldızı.',
+          storage: 'Doğrudan güneş ışığından uzak tutunuz; açıldıktan sonra buzdolabında saklayınız.'
+        },
+        {
+          id: 'yesil-domates',
+          name: 'Yeşil Domates & Kelek Turşusu',
+          shortLabel: 'Domates & Kelek',
+          category: 'klasikler',
+          badges: [
+            { text: 'Geleneksel', tone: 'pickle' }
+          ],
+          spiceLevel: 1,
+          spiceText: 'Hafif Acı',
+          rating: 4.8,
+          reviews: 152,
+          visualType: 'yesil_domates',
+          sizes: [
+            { label: '500g', price: 115 },
+            { label: '1 kg', price: 195 },
+            { label: '2 kg', price: 350 }
+          ],
+          description: 'Sonbaharın en özlenen ikilisi: Sulu kütür yeşil tarla domatesleri ve mis kokulu körpe kelek dilimleri, bol kereviz yaprağı aromasıyla.',
+          ingredients: 'Yeşil tarla domatesi, körpe kelek, kereviz yaprağı, sarımsak, hafif acı biber, üzüm sirkesi, Çankırı kaya tuzu.',
+          fermentation: '25 gün geleneksel küp tipi fermantasyon.',
+          pairing: 'Güveç yemekleri, mantı, tarhana çorbası ve köy ekmeği ile muhteşem bir akşam klasiği.',
+          storage: 'Serin kiler veya buzdolabında aylarca kıtırlığını kaybetmeden durur.'
+        },
+        {
+          id: 'tursu-suyu',
+          name: 'Acılı Doğal Fermante Turşu Suyu',
+          shortLabel: 'Fermante Su',
+          category: 'sular',
+          badges: [
+            { text: 'Canlı Probiyotik', tone: 'pickle' },
+            { text: 'Orta Acı', tone: 'chili' }
+          ],
+          spiceLevel: 2,
+          spiceText: 'Orta Acı',
+          rating: 4.9,
+          reviews: 211,
+          visualType: 'tursu_suyu',
+          sizes: [
+            { label: '500g', price: 75 },
+            { label: '1 kg', price: 125 },
+            { label: '2 kg', price: 220 }
+          ],
+          description: 'Karışık turşu ve kırmızı pancar fıçılarımızın özünden süzülen, acı biber ve sarımsakla dengelenmiş içimi ferah canlı probiyotik turşu suyu.',
+          ingredients: 'Doğal fermente sebze salamura özü (pancar, lahana, kornişon), cin biber özü, sarımsak, üzüm sirkesi, Çankırı kaya tuzu.',
+          fermentation: '30 gün tam olgunlaşmış doğal probiyotik fıçı süzmesi.',
+          pairing: 'Balık ekmek, döner, tantuni yanında soğuk bardakta veya gün içi doğal elektrolit içeceği olarak.',
+          storage: 'Buzdolabında soğuk olarak saklayınız ve içmeden önce hafifçe çalkalayınız.'
+        },
+        {
+          id: 'tadim-seti',
+          name: "3'lü Büyük Tadım Seti",
+          shortLabel: "3'lü Tadım Seti",
+          category: 'setler',
+          badges: [
+            { text: '%15 Avantajlı', tone: 'mustard' },
+            { text: 'Hediye Kutulu', tone: 'pickle' }
+          ],
+          spiceLevel: 2,
+          spiceText: 'Karışık Acılık',
+          rating: 5.0,
+          reviews: 186,
+          visualType: 'tadim_seti',
+          sizes: [
+            { label: '500g', price: 295 },
+            { label: '1 kg', price: 515 },
+            { label: '2 kg', price: 920 }
+          ],
+          description: 'En çok sevilen 3 klasiğimiz tek bir şık kraft kutuda: Kıtır Kornişon + Acı Jalapeno & Cin Biber + Kırmızı Pancar & Sarımsak Turşusu (Seçilen gramajda 3 kavanoz).',
+          ingredients: '3 ayrı cam kavanozda Kıtır Kornişon, Jalapeno & Cin Biber ve Kırmızı Pancar & Sarımsak Turşusu — %100 doğal içerik.',
+          fermentation: 'Her kavanoz kendi özel reçetesine göre ayrı ayrı doğal fermente edilir.',
+          pairing: 'Kıtır Küp ile ilk kez tanışanlar veya sevdiklerine unutulmaz gurme bir kiler hediyesi vermek isteyenler için.',
+          storage: 'Kavanozlar açılana kadar serin ortamda, açıldıktan sonra buzdolabında muhafaza edilmelidir.'
+        }
+      ];
+
+      // Atölye Seçenekleri
+      const BUILDER_SIZES = [
+        { id: '1kg', label: '1 kg Cam Kavanoz', subtitle: '4-6 porsiyon ideal boy', basePrice: 185 },
+        { id: '2kg', label: '2 kg Büyük Kavanoz', subtitle: 'Aile & kiler boyu avantajlı', basePrice: 330 }
+      ];
+
+      const BUILDER_BRINES = [
+        { id: 'uzum', label: 'Üzüm Sirkesi', note: 'Klasik & aromatik', extra: 0, colorTop: '#E7BC63', colorBot: '#B87424', opacity: 0.42 },
+        { id: 'elma', label: 'Elma Sirkesi', note: 'Yumuşak & meyvemsi', extra: 15, colorTop: '#F3D77D', colorBot: '#D6A136', opacity: 0.36 },
+        { id: 'limon', label: 'Limon & Kaya Tuzu', note: 'Ferah & sirkesiz', extra: 20, colorTop: '#F6F0A8', colorBot: '#DDD371', opacity: 0.34 }
+      ];
+
+      const BUILDER_SPICES = [
+        { id: 'acisiz', label: 'Acısız', chilis: 0, extra: 0 },
+        { id: 'orta', label: 'Orta Acılı', chilis: 1, extra: 0 },
+        { id: 'bol', label: 'Bol Acılı', chilis: 3, extra: 10 }
+      ];
+
+      const BUILDER_INGREDIENTS = [
+        { id: 'kornison', label: 'Kornişon', swatch: '#3B7A37', extra: 0 },
+        { id: 'havuc', label: 'Havuç', swatch: '#E67A2E', extra: 0 },
+        { id: 'lahana', label: 'Lahana', swatch: '#E6ECD5', extra: 0 },
+        { id: 'yesil_domates', label: 'Yeşil Domates', swatch: '#7CB342', extra: 10 },
+        { id: 'kelek', label: 'Kelek', swatch: '#A3C962', extra: 10 },
+        { id: 'sarimsak', label: 'Sarımsak', swatch: '#F5EBD6', extra: 10 },
+        { id: 'cin_biber', label: 'Cin Biber', swatch: '#C83E2B', extra: 5 },
+        { id: 'karnabahar', label: 'Karnabahar', swatch: '#F4EFE4', extra: 5 }
+      ];
+
+      // SSS Verileri
+      const FAQ_DATA = [
+        {
+          q: 'Kargoda cam kavanoz kırılırsa ne oluyor?',
+          a: 'Tüm cam kavanozlarımız darbe emici hava kanallı koruyucu kılıflara sarılarak çift oluklu kolilerde gönderilir. Buna rağmen kargoda herhangi bir kırılma veya sızma yaşanırsa, fotoğrafını iletmeniz yeterli; hiçbir ek ücret talep etmeden aynı gün yeni kavanozunuzu kargoluyoruz.'
+        },
+        {
+          q: 'Turşuların saklama süresi ve koşulları nelerdir?',
+          a: 'Turşularımız koruyucu madde içermediği ve canlı fermantasyonla üretildiği için serin, güneş görmeyen bir yerde kapağı açılmadan 5-6 ay dayanır. Kapağı açıldıktan sonra sebzeler salamura suyunun içinde kalacak şekilde buzdolabında 2 ay boyunca kıtırlığını korur.'
+        },
+        {
+          q: 'Doğal fermantasyon ve probiyotik faydaları nelerdir?',
+          a: 'Pastörize edilmeyen ve yapay asit eklenmeden Çankırı kaya tuzuyla olgunlaştırılan turşularımız, sindirim sistemini ve bağışıklığı destekleyen yararlı laktik asit bakterileri (doğal probiyotikler) bakımından zengindir. Özellikle Mor Lahana, Pancar ve Turşu Suyumuz canlı kültür kaynağıdır.'
+        },
+        {
+          q: 'Siparişim kaç günde kargoya verilir ve teslim edilir?',
+          a: 'Hafta içi saat 14:00’e kadar verilen tüm siparişler aynı gün, sonrasında verilenler ertesi iş günü atölyemizden kargoya teslim edilir. Türkiye’nin çoğu iline 1-3 iş günü içinde ulaşır.'
+        },
+        {
+          q: 'Kendi kavanozumu hazırladığımda taze mi kuruluyor?',
+          a: 'Evet! Seçtiğiniz sebzeler ve salamura tercihine göre ustalarımız kavanozunuzu taze olarak birleştirip olgunlaşmış doğal salamura suyumuzla dengeliyor; böylece kapınıza ulaştığında yemeye hazır, kıtır kıtır bir özel karışım elde ediyorsunuz.'
+        }
+      ];
+
+      /* ---------------------------------------------------------
+         2. UYGULAMA DURUMU (STATE)
+      ---------------------------------------------------------- */
+      let state = {
+        activeCategory: 'all',
+        searchQuery: '',
+        sortBy: 'featured',
+        selectedSizes: {}, // productId -> sizeIndex (default 1 => 1 kg)
+        cart: [],
+        appliedCoupon: null,
+        builder: {
+          sizeId: '1kg',
+          brineId: 'uzum',
+          spiceId: 'orta',
+          ingredients: ['kornison', 'havuc', 'sarimsak'],
+          customLabel: ''
+        }
+      };
+
+      // Varsayılan ürün boyutu: 1 kg (index 1)
+      PRODUCTS.forEach(p => { state.selectedSizes[p.id] = 1; });
+
+      // LocalStorage'dan sepeti güvenli oku
+      function loadCart() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed.cart)) state.cart = parsed.cart;
+            if (parsed.appliedCoupon === VALID_COUPON) state.appliedCoupon = VALID_COUPON;
+          }
+        } catch (err) {
+          // Sandbox kısıtlamalarında sessizce bellekte devam et
+        }
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            cart: state.cart,
+            appliedCoupon: state.appliedCoupon
+          }));
+        } catch (err) {
+          // Sessiz fallback
+        }
+      }
+
+      /* ---------------------------------------------------------
+         3. ÖZEL CAM KAVANOZ SVG İLLÜSTRASYON MOTORU
+      ---------------------------------------------------------- */
+      let svgUidCounter = 0;
+      function nextUid(prefix) {
+        svgUidCounter += 1;
+        return `${prefix}_${svgUidCounter}`;
+      }
+
+      // Belirli bir ürün türü için kavanoz içi malzemeler SVG parçası
+      function getProductContentsSvg(type) {
+        switch (type) {
+          case 'kornison':
+            return `
+              <!-- Kornişon Salatalıklar -->
+              <g>
+                <rect x="48" y="88" width="23" height="72" rx="11.5" transform="rotate(-11 59 124)" fill="#2F6B2E" stroke="#1E4A1E" stroke-width="1.5"/>
+                <rect x="74" y="82" width="24" height="78" rx="12" transform="rotate(4 86 121)" fill="#3F873B" stroke="#245724" stroke-width="1.5"/>
+                <rect x="100" y="90" width="22" height="70" rx="11" transform="rotate(14 111 125)" fill="#2B6229" stroke="#1B421B" stroke-width="1.5"/>
+                <rect x="58" y="122" width="24" height="62" rx="12" transform="rotate(9 70 153)" fill="#4D9A44" stroke="#285E25" stroke-width="1.5"/>
+                <rect x="86" y="126" width="24" height="60" rx="12" transform="rotate(-8 98 156)" fill="#377C34" stroke="#204F1F" stroke-width="1.5"/>
+                <!-- Kornişon pütürleri -->
+                <circle cx="56" cy="108" r="1.4" fill="#6BB85C"/>
+                <circle cx="83" cy="100" r="1.5" fill="#77C766"/>
+                <circle cx="88" cy="116" r="1.4" fill="#77C766"/>
+                <circle cx="110" cy="112" r="1.4" fill="#5CA852"/>
+                <circle cx="71" cy="144" r="1.5" fill="#82D170"/>
+                <circle cx="96" cy="150" r="1.4" fill="#6BB85C"/>
+                <!-- Sarımsak dişleri -->
+                <ellipse cx="64" cy="176" rx="9" ry="6.5" transform="rotate(-15 64 176)" fill="#F7EED6" stroke="#D7C8A3" stroke-width="1.2"/>
+                <ellipse cx="114" cy="168" rx="8.5" ry="6" transform="rotate(20 114 168)" fill="#F5E9CB" stroke="#D7C8A3" stroke-width="1.2"/>
+                <!-- Dereotu dalları -->
+                <path d="M52 96 Q70 84 88 94 M62 91 L58 82 M72 88 L74 79 M80 91 L86 83" stroke="#1C5222" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                <!-- Tane karabiberler -->
+                <circle cx="52" cy="166" r="2.2" fill="#2A241E"/>
+                <circle cx="84" cy="178" r="2.2" fill="#2A241E"/>
+                <circle cx="105" cy="177" r="2" fill="#2A241E"/>
+              </g>
+            `;
+
+          case 'jalapeno':
+            return `
+              <!-- Jalapeno Dilimleri & Kırmızı Cin Biberler -->
+              <g>
+                <!-- Kırmızı cin biberler -->
+                <path d="M52 105 C46 125 56 146 66 150 C69 135 66 116 58 102 Z" fill="#C83E2B" stroke="#8C2315" stroke-width="1.4"/>
+                <path d="M122 98 C128 118 118 140 108 145 C106 128 110 112 117 97 Z" fill="#D9442E" stroke="#8C2315" stroke-width="1.4"/>
+                <path d="M84 148 C96 158 114 168 122 176 C106 178 90 170 78 156 Z" fill="#B83220" stroke="#7A1D11" stroke-width="1.3"/>
+                <!-- Jalapeno halkaları -->
+                <g transform="translate(82,102)">
+                  <ellipse rx="16" ry="12" fill="#2D7530" stroke="#1D5020" stroke-width="2"/>
+                  <ellipse rx="10" ry="7" fill="#A5D46A"/>
+                  <circle cx="-3" cy="0" r="1.5" fill="#F6E5B2"/><circle cx="3" cy="-2" r="1.5" fill="#F6E5B2"/><circle cx="2" cy="3" r="1.5" fill="#F6E5B2"/>
+                </g>
+                <g transform="translate(104,132) rotate(18)">
+                  <ellipse rx="15" ry="11" fill="#358538" stroke="#1D5020" stroke-width="2"/>
+                  <ellipse rx="9.5" ry="6.5" fill="#B5DF7D"/>
+                  <circle cx="-2" cy="1" r="1.4" fill="#F6E5B2"/><circle cx="3" cy="-1" r="1.4" fill="#F6E5B2"/>
+                </g>
+                <g transform="translate(68,144) rotate(-20)">
+                  <ellipse rx="16" ry="11.5" fill="#2A6D2D" stroke="#18471B" stroke-width="2"/>
+                  <ellipse rx="10" ry="6.8" fill="#A2D168"/>
+                  <circle cx="0" cy="0" r="1.5" fill="#F6E5B2"/><circle cx="4" cy="2" r="1.4" fill="#F6E5B2"/>
+                </g>
+                <g transform="translate(74,174) rotate(8)">
+                  <ellipse rx="15" ry="10" fill="#378A3A" stroke="#1D5020" stroke-width="2"/>
+                  <ellipse rx="9" ry="5.8" fill="#B0DC76"/>
+                </g>
+                <!-- Acı biber tohumları -->
+                <circle cx="62" cy="96" r="1.6" fill="#F8E2A2"/>
+                <circle cx="96" cy="86" r="1.6" fill="#F8E2A2"/>
+                <circle cx="114" cy="158" r="1.7" fill="#F8E2A2"/>
+                <circle cx="52" cy="164" r="1.6" fill="#F8E2A2"/>
+              </g>
+            `;
+
+          case 'karisik':
+            return `
+              <!-- Karışık Anadolu: Havuç, Lahana, Kornişon, Karnabahar, Biber -->
+              <g>
+                <!-- Alt katman lahana yaprakları -->
+                <path d="M46 156 Q68 144 92 158 Q114 148 134 162 L134 184 L46 184 Z" fill="#EAEEDB" stroke="#C8CEB6" stroke-width="1.3"/>
+                <path d="M52 168 Q85 156 126 172" stroke="#D2D8BF" stroke-width="2" fill="none"/>
+                <!-- Havuç dilimleri -->
+                <circle cx="62" cy="138" r="13" fill="#EA7B2D" stroke="#C45D18" stroke-width="1.5"/>
+                <circle cx="62" cy="138" r="6" fill="#F7A75E"/>
+                <circle cx="112" cy="154" r="12.5" fill="#E37124" stroke="#BC5613" stroke-width="1.5"/>
+                <circle cx="112" cy="154" r="5.5" fill="#F59F52"/>
+                <circle cx="96" cy="96" r="11" fill="#EA7B2D" stroke="#C45D18" stroke-width="1.4"/>
+                <circle cx="96" cy="96" r="4.8" fill="#F7A75E"/>
+                <!-- Karnabahar çiçekleri -->
+                <g fill="#F8F3E6" stroke="#DCD2BC" stroke-width="1.2">
+                  <circle cx="88" cy="130" r="11"/>
+                  <circle cx="98" cy="126" r="9"/>
+                  <circle cx="80" cy="124" r="8"/>
+                  <circle cx="88" cy="118" r="9"/>
+                </g>
+                <!-- Kornişon parçaları -->
+                <rect x="48" y="88" width="20" height="44" rx="10" transform="rotate(-14 58 110)" fill="#377F35" stroke="#215220" stroke-width="1.5"/>
+                <rect x="110" y="92" width="19" height="46" rx="9.5" transform="rotate(14 119 115)" fill="#2F712E" stroke="#1E4B1D" stroke-width="1.5"/>
+                <!-- Kırmızı biber şeridi -->
+                <path d="M72 162 Q90 152 104 166" stroke="#C83E2B" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+                <!-- Yeşil domates dilimi -->
+                <circle cx="66" cy="172" r="11" fill="#82B648" stroke="#57822B" stroke-width="1.4"/>
+              </g>
+            `;
+
+          case 'dolma':
+            return `
+              <!-- Biber Dolma Turşusu -->
+              <g>
+                <!-- Sol dolmalık biber -->
+                <path d="M48 112 C46 98 76 96 78 112 L75 162 C74 176 50 176 49 162 Z" fill="#C9D96C" stroke="#8F9E3B" stroke-width="1.8"/>
+                <!-- İçinden taşan lahana & havuç harcı -->
+                <path d="M51 104 Q63 90 75 104" fill="#F2F0DF" stroke="#C9C5AD" stroke-width="1.4"/>
+                <path d="M55 102 L68 97 M58 105 L71 103" stroke="#E57A2E" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Sağ dolmalık biber -->
+                <path d="M98 106 C96 92 128 92 128 108 L124 160 C123 175 99 174 98 159 Z" fill="#BFD15E" stroke="#859632" stroke-width="1.8"/>
+                <path d="M101 100 Q113 86 125 100" fill="#F2F0DF" stroke="#C9C5AD" stroke-width="1.4"/>
+                <path d="M105 97 L119 94 M107 101 L120 99" stroke="#E57A2E" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Orta ön biber -->
+                <path d="M72 126 C71 112 105 112 104 128 L101 176 C100 186 75 186 74 176 Z" fill="#D5E378" stroke="#93A33F" stroke-width="1.8"/>
+                <path d="M76 118 Q88 105 100 118" fill="#F5F3E4" stroke="#C9C5AD" stroke-width="1.4"/>
+                <path d="M80 116 L94 112 M82 119 L95 117" stroke="#E57A2E" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M85 114 L90 120" stroke="#2D7530" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            `;
+
+          case 'mor_lahana':
+            return `
+              <!-- Mor Lahana Şeritleri -->
+              <g>
+                <path d="M44 96 Q75 84 106 98 Q122 104 136 94 L136 184 L44 184 Z" fill="#6F1D5B"/>
+                <path d="M46 106 Q72 95 96 108 Q116 118 134 105" stroke="#A63A89" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                <path d="M46 120 Q78 132 108 118 Q122 112 134 122" stroke="#D9A3C9" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M46 135 Q70 124 98 138 Q118 147 134 134" stroke="#8C2673" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <path d="M46 150 Q80 162 110 148 Q124 142 134 152" stroke="#E5B9D8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <path d="M46 165 Q76 154 104 168 Q120 174 134 164" stroke="#9E3183" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <path d="M46 177 Q82 184 134 176" stroke="#D9A3C9" stroke-width="2" fill="none"/>
+                <!-- Pembeleşmiş sarımsak -->
+                <ellipse cx="70" cy="144" rx="8" ry="5.5" transform="rotate(-15 70 144)" fill="#F3D6E8" stroke="#C48AB0" stroke-width="1"/>
+                <ellipse cx="112" cy="126" rx="7.5" ry="5" transform="rotate(20 112 126)" fill="#F3D6E8" stroke="#C48AB0" stroke-width="1"/>
+              </g>
+            `;
+
+          case 'pancar':
+            return `
+              <!-- Kırmızı Pancar Dilimleri & Sarımsak -->
+              <g>
+                <rect x="44" y="88" width="92" height="98" fill="#7D1234" fill-opacity="0.72"/>
+                <circle cx="68" cy="112" r="20" fill="#9E1946" stroke="#5E0B26" stroke-width="1.6"/>
+                <circle cx="68" cy="112" r="13" fill="none" stroke="#C43564" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <circle cx="110" cy="122" r="21" fill="#8C153D" stroke="#570922" stroke-width="1.6"/>
+                <circle cx="110" cy="122" r="13" fill="none" stroke="#BA2D5B" stroke-width="1.3"/>
+                <circle cx="76" cy="156" r="22" fill="#A81D4C" stroke="#610B28" stroke-width="1.6"/>
+                <circle cx="76" cy="156" r="14" fill="none" stroke="#CF4372" stroke-width="1.3"/>
+                <circle cx="112" cy="166" r="18" fill="#8A133A" stroke="#540821" stroke-width="1.6"/>
+                <!-- Pembe tonlu sarımsak dişleri -->
+                <ellipse cx="94" cy="96" rx="9" ry="6" transform="rotate(14 94 96)" fill="#F7DCE5" stroke="#D49BAE" stroke-width="1.2"/>
+                <ellipse cx="56" cy="144" rx="8.5" ry="5.8" transform="rotate(-22 56 144)" fill="#F7DCE5" stroke="#D49BAE" stroke-width="1.2"/>
+                <ellipse cx="102" cy="146" rx="8" ry="5.5" transform="rotate(18 102 146)" fill="#F7DCE5" stroke="#D49BAE" stroke-width="1.2"/>
+              </g>
+            `;
+
+          case 'bamya':
+            return `
+              <!-- Dik Dizilmiş Çıtır Bamyalar & Limon Dilimi -->
+              <g>
+                <path d="M56 178 L52 104 C52 94 64 94 64 104 L62 178 Z" fill="#4A8E3B" stroke="#2B5E21" stroke-width="1.4"/>
+                <path d="M72 180 L69 98 C69 88 82 88 82 98 L79 180 Z" fill="#5CA34A" stroke="#2F6624" stroke-width="1.4"/>
+                <path d="M89 178 L88 100 C88 90 100 90 100 100 L97 178 Z" fill="#448536" stroke="#27571E" stroke-width="1.4"/>
+                <path d="M106 180 L105 102 C105 92 117 92 117 102 L114 180 Z" fill="#569B45" stroke="#2C6122" stroke-width="1.4"/>
+                <path d="M120 178 L120 108 C120 99 130 99 130 108 L127 178 Z" fill="#3E7A31" stroke="#24501B" stroke-width="1.4"/>
+                <!-- Limon dilimi -->
+                <g transform="translate(88,150)">
+                  <circle r="17" fill="#F2D04B" stroke="#D4AA1E" stroke-width="2"/>
+                  <circle r="13.5" fill="#FFF2A6"/>
+                  <path d="M0 -13 L0 13 M-13 0 L13 0 M-9 -9 L9 9 M9 -9 L-9 9" stroke="#F2D04B" stroke-width="1.4"/>
+                </g>
+                <!-- Küçük kırmızı biber -->
+                <path d="M56 154 C64 162 72 172 78 175 C67 177 56 169 52 158 Z" fill="#C83E2B"/>
+              </g>
+            `;
+
+          case 'yesil_domates':
+            return `
+              <!-- Yeşil Domates & Kelek Dilimleri -->
+              <g>
+                <!-- Yeşil domatesler -->
+                <circle cx="68" cy="116" r="20" fill="#78AE42" stroke="#4D7824" stroke-width="1.6"/>
+                <path d="M62 102 Q68 106 74 102" stroke="#3D611B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <circle cx="110" cy="152" r="21" fill="#6CA138" stroke="#466E20" stroke-width="1.6"/>
+                <circle cx="66" cy="164" r="19" fill="#82B84A" stroke="#507C26" stroke-width="1.6"/>
+                <!-- Kelek kavun dilimleri (çizgili açık yeşil) -->
+                <g transform="translate(108,108) rotate(18)">
+                  <ellipse rx="18" ry="13" fill="#B6D67A" stroke="#6E9438" stroke-width="1.6"/>
+                  <path d="M-12 -8 Q0 -3 12 -8 M-14 0 Q0 4 14 0 M-10 8 Q0 11 10 8" stroke="#7DA346" stroke-width="1.5" fill="none"/>
+                </g>
+                <!-- Kereviz yaprakları -->
+                <path d="M50 96 C62 88 76 92 84 98 M92 132 C102 126 116 128 124 136" stroke="#2D6A3E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <!-- Sarımsak -->
+                <ellipse cx="92" cy="134" rx="8.5" ry="6" fill="#F7EED6" stroke="#D4C39A" stroke-width="1.2"/>
+              </g>
+            `;
+
+          default:
+            return '';
+        }
+      }
+
+      // Ürün tipine göre salamura rengi
+      function getProductBrineStyle(type) {
+        const map = {
+          kornison: { top: '#E8CC6F', bot: '#C3942D', op: 0.34, accent: '#1F4E2C' },
+          jalapeno: { top: '#E8A85B', bot: '#C8562B', op: 0.36, accent: '#C83E2B' },
+          karisik: { top: '#ECC768', bot: '#C88E2B', op: 0.34, accent: '#D99B26' },
+          dolma: { top: '#F0D97C', bot: '#CCA23B', op: 0.32, accent: '#1F4E2C' },
+          mor_lahana: { top: '#B94B96', bot: '#6C1954', op: 0.52, accent: '#7D1E63' },
+          pancar: { top: '#C73866', bot: '#730F30', op: 0.55, accent: '#8E173E' },
+          bamya: { top: '#EFE288', bot: '#CEB444', op: 0.34, accent: '#2D6A3E' },
+          yesil_domates: { top: '#E4D37A', bot: '#BBA23F', op: 0.34, accent: '#1F4E2C' }
+        };
+        return map[type] || map.kornison;
+      }
+
+      // Turşu Suyu Özel Cam Şişe SVG
+      function createJuiceBottleSvg(labelText, sizeClass) {
+        const uid = nextUid('juice');
+        return `
+          <svg viewBox="0 0 180 220" class="${sizeClass || 'w-40 h-48'} drop-shadow-sm" role="img" aria-label="${labelText}">
+            <defs>
+              <clipPath id="clip_${uid}">
+                <path d="M74 44 L106 44 L106 62 C106 72 130 82 130 104 L130 184 C130 194 122 200 112 200 L68 200 C58 200 50 194 50 184 L50 104 C50 82 74 72 74 62 Z"/>
+              </clipPath>
+              <linearGradient id="liq_${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D94552"/>
+                <stop offset="55%" stop-color="#B02035"/>
+                <stop offset="100%" stop-color="#7B1024"/>
+              </linearGradient>
+            </defs>
+            <!-- Gölge -->
+            <ellipse cx="90" cy="204" rx="44" ry="7" fill="#24211D" fill-opacity="0.12"/>
+            <!-- Şişe İçi -->
+            <g clip-path="url(#clip_${uid})">
+              <rect x="44" y="64" width="92" height="140" fill="url(#liq_${uid})"/>
+              <!-- Yüzen biber ve sarımsak -->
+              <ellipse cx="74" cy="182" rx="9" ry="5.5" transform="rotate(-12 74 182)" fill="#F4D7DE" fill-opacity="0.75"/>
+              <ellipse cx="106" cy="184" rx="8" ry="5" transform="rotate(15 106 184)" fill="#F4D7DE" fill-opacity="0.75"/>
+              <circle cx="88" cy="172" r="6" fill="#C83E2B" stroke="#7A180D" stroke-width="1.2"/>
+              <circle cx="64" cy="164" r="3" fill="#F8E2A2" fill-opacity="0.7"/>
+              <circle cx="114" cy="158" r="2.5" fill="#F8E2A2" fill-opacity="0.7"/>
+              <!-- Sıvı yüzeyi -->
+              <ellipse cx="90" cy="66" rx="18" ry="3.5" fill="#EE7A84" fill-opacity="0.55"/>
+              <!-- Cam parlaması -->
+              <path d="M58 106 L58 182" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-opacity="0.3"/>
+              <path d="M122 112 L122 178" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.22"/>
+            </g>
+            <!-- Şişe Cam Hattı -->
+            <path d="M74 44 L106 44 L106 62 C106 72 130 82 130 104 L130 184 C130 194 122 200 112 200 L68 200 C58 200 50 194 50 184 L50 104 C50 82 74 72 74 62 Z"
+              fill="none" stroke="#24211D" stroke-opacity="0.22" stroke-width="2.2"/>
+            <!-- Kapak -->
+            <rect x="70" y="28" width="40" height="16" rx="4" fill="#D99B26" stroke="#9C6B10" stroke-width="1.5"/>
+            <line x1="74" y1="34" x2="106" y2="34" stroke="#F8DC88" stroke-width="1.5" stroke-opacity="0.7"/>
+            <!-- Butik Etiket -->
+            <rect x="56" y="114" width="68" height="44" rx="7" fill="#FAF7F0" stroke="#D99B26" stroke-width="1.5"/>
+            <rect x="56" y="114" width="68" height="9" rx="3" fill="#C83E2B"/>
+            <text x="90" y="135" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#1F4E2C">Kıtır Küp</text>
+            <text x="90" y="149" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#24211D">${labelText}</text>
+          </svg>
+        `;
+      }
+
+      // 3'lü Tadım Seti Özel SVG
+      function createTastingSetSvg(sizeClass) {
+        return `
+          <svg viewBox="0 0 220 200" class="${sizeClass || 'w-48 h-44'} drop-shadow-sm" role="img" aria-label="3'lü Büyük Tadım Seti">
+            <!-- Gölge -->
+            <ellipse cx="110" cy="186" rx="90" ry="8" fill="#24211D" fill-opacity="0.13"/>
+            <!-- Sol Kavanoz (Kornişon) -->
+            <g transform="translate(8, 22) scale(0.56)">
+              ${createStandardJarInner('kornison', 'Kornişon', false)}
+            </g>
+            <!-- Sağ Kavanoz (Pancar) -->
+            <g transform="translate(110, 22) scale(0.56)">
+              ${createStandardJarInner('pancar', 'Pancar', false)}
+            </g>
+            <!-- Orta Kavanoz (Jalapeno - Önde) -->
+            <g transform="translate(56, 12) scale(0.62)">
+              ${createStandardJarInner('jalapeno', 'Jalapeno', false)}
+            </g>
+            <!-- Kraft Hediye Kutusu Ön Bandı -->
+            <path d="M22 146 L198 146 L192 184 L28 184 Z" fill="#C89B65" stroke="#8C6434" stroke-width="1.8"/>
+            <rect x="64" y="154" width="92" height="22" rx="5" fill="#FAF7F0" stroke="#1F4E2C" stroke-width="1.2"/>
+            <text x="110" y="168" text-anchor="middle" font-family="Playfair Display, serif" font-size="9.5" font-weight="700" fill="#1F4E2C">3'lü Tadım Kutusu</text>
+          </svg>
+        `;
+      }
+
+      // Standart Cam Kavanoz İç Gövde (Hem tekil hem set içinde kullanılır)
+      function createStandardJarInner(type, shortLabel, showShadow = true) {
+        const uid = nextUid('jar');
+        const brine = getProductBrineStyle(type);
+        const contents = getProductContentsSvg(type);
+
+        return `
+          <defs>
+            <clipPath id="clip_${uid}">
+              <path d="M56 64 L124 64 C132 64 138 74 138 88 L138 174 C138 188 128 196 114 196 L66 196 C52 196 42 188 42 174 L42 88 C42 74 48 64 56 64 Z"/>
+            </clipPath>
+            <linearGradient id="brine_${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${brine.top}" stop-opacity="${brine.op}"/>
+              <stop offset="100%" stop-color="${brine.bot}" stop-opacity="${Math.min(0.75, brine.op + 0.16)}"/>
+            </linearGradient>
+            <linearGradient id="lid_${uid}" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#B8801A"/>
+              <stop offset="35%" stop-color="#F2C96B"/>
+              <stop offset="70%" stop-color="#D99B26"/>
+              <stop offset="100%" stop-color="#9A6912"/>
+            </linearGradient>
+          </defs>
+
+          ${showShadow ? '<ellipse cx="90" cy="202" rx="48" ry="7" fill="#24211D" fill-opacity="0.12"/>' : ''}
+
+          <!-- Kavanoz Cam İçeriği -->
+          <g clip-path="url(#clip_${uid})">
+            <rect x="40" y="64" width="100" height="134" fill="#FDFBF5"/>
+            <!-- Malzemeler -->
+            ${contents}
+            <!-- Salamura Sıvı Katmanı -->
+            <rect x="40" y="80" width="100" height="120" fill="url(#brine_${uid})"/>
+            <!-- Sıvı Üst Çizgisi -->
+            <ellipse cx="90" cy="80" rx="46" ry="4" fill="#FFFFFF" fill-opacity="0.35"/>
+            <!-- Cam Parlama Efektleri -->
+            <path d="M50 86 L50 176" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-opacity="0.45"/>
+            <path d="M58 92 L58 148" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-opacity="0.35"/>
+            <path d="M130 92 L130 172" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.28"/>
+          </g>
+
+          <!-- Cam Dış Kontur -->
+          <path d="M56 64 L124 64 C132 64 138 74 138 88 L138 174 C138 188 128 196 114 196 L66 196 C52 196 42 188 42 174 L42 88 C42 74 48 64 56 64 Z"
+            fill="none" stroke="#24211D" stroke-opacity="0.24" stroke-width="2.2"/>
+
+          <!-- Boyun Cam Kıvrımı -->
+          <rect x="57" y="54" width="66" height="11" rx="3" fill="#FFFFFF" fill-opacity="0.55" stroke="#24211D" stroke-opacity="0.2" stroke-width="1.6"/>
+
+          <!-- Metalik Butik Kapak -->
+          <rect x="51" y="34" width="78" height="21" rx="6" fill="url(#lid_${uid})" stroke="#8C5F10" stroke-width="1.6"/>
+          <line x1="56" y1="42" x2="124" y2="42" stroke="#FFF4CE" stroke-opacity="0.55" stroke-width="1.5"/>
+
+          <!-- Butik Kağıt Etiket -->
+          <g transform="translate(53, 114)">
+            <rect width="74" height="44" rx="7" fill="#FAF7F0" stroke="${brine.accent}" stroke-width="1.4" filter="drop-shadow(0px 2px 3px rgba(36,33,29,0.12))"/>
+            <rect width="74" height="8" rx="3" fill="${brine.accent}"/>
+            <text x="37" y="21" text-anchor="middle" font-family="Playfair Display, serif" font-size="9.5" font-weight="700" fill="#1F4E2C">Kıtır Küp</text>
+            <text x="37" y="34" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#24211D">${shortLabel}</text>
+          </g>
+        `;
+      }
+
+      // Ürün Kartı veya Modalı için Tam SVG Üreticisi
+      function renderProductSvg(product, sizeClass = 'w-44 h-48') {
+        if (product.visualType === 'tursu_suyu') {
+          return createJuiceBottleSvg(product.shortLabel, sizeClass);
+        }
+        if (product.visualType === 'tadim_seti') {
+          return createTastingSetSvg(sizeClass);
+        }
+        return `
+          <svg viewBox="0 0 180 212" class="${sizeClass}" role="img" aria-label="${product.name}">
+            ${createStandardJarInner(product.visualType, product.shortLabel, true)}
+          </svg>
+        `;
+      }
+
+      // Atölye İçin Canlı Katmanlı Özel Kavanoz SVG Üreticisi
+      function renderCustomBuilderSvg() {
+        const { sizeId, brineId, spiceId, ingredients, customLabel } = state.builder;
+        const brine = BUILDER_BRINES.find(b => b.id === brineId) || BUILDER_BRINES[0];
+        const spice = BUILDER_SPICES.find(s => s.id === spiceId) || BUILDER_SPICES[0];
+        const uid = nextUid('custom');
+
+        // 2 kg kavanoz hafif daha geniş & dolgun görünür
+        const scaleX = sizeId === '2kg' ? 1.07 : 0.96;
+        const scaleY = sizeId === '2kg' ? 1.04 : 0.98;
+
+        // Seçilen malzemeleri katman katman dikey alanlara dağıt (aşağıdan yukarı)
+        const count = ingredients.length;
+        let layersSvg = '';
+
+        if (count === 0) {
+          layersSvg = `
+            <text x="90" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#8A8175">
+              Malzeme Seçiniz
+            </text>
+          `;
+        } else {
+          // Katman Y merkezleri (alttan üste doğru dolma hissi)
+          const totalHeight = 96; // y=88 ile y=184 arası
+          const bandH = totalHeight / count;
+
+          ingredients.forEach((ingId, idx) => {
+            // İlk seçilen en alta yerleşir
+            const yBottom = 186 - idx * bandH;
+            const yMid = yBottom - bandH / 2;
+            layersSvg += `<g class="jar-layer-anim">${drawBuilderIngredientBand(ingId, yMid, bandH)}</g>`;
+          });
+        }
+
+        // Acılık parçacıkları (Orta & Bol Acılı için kırmızı pul/biber dilimleri)
+        let spiceOverlay = '';
+        if (spice.chilis >= 1) {
+          spiceOverlay += `
+            <circle cx="58" cy="96" r="2.2" fill="#C83E2B"/>
+            <circle cx="118" cy="112" r="2.4" fill="#C83E2B"/>
+            <circle cx="78" cy="166" r="2.1" fill="#C83E2B"/>
+            <path d="M114 92 C121 102 117 115 110 118 C108 108 110 99 114 92 Z" fill="#C83E2B" stroke="#851E10" stroke-width="1"/>
+          `;
+        }
+        if (spice.chilis >= 3) {
+          spiceOverlay += `
+            <path d="M52 104 C46 116 52 130 60 133 C62 122 59 112 52 104 Z" fill="#D93B26" stroke="#851E10" stroke-width="1.1"/>
+            <path d="M74 88 C86 86 98 92 102 98 C91 100 81 96 74 88 Z" fill="#C83E2B" stroke="#851E10" stroke-width="1"/>
+            <circle cx="66" cy="126" r="2.3" fill="#D93B26"/>
+            <circle cx="104" cy="144" r="2.2" fill="#D93B26"/>
+            <circle cx="90" cy="178" r="2.4" fill="#C83E2B"/>
+            <circle cx="122" cy="160" r="2" fill="#F8E2A2"/>
+          `;
+        }
+
+        const labelDisplay = (customLabel || '').trim() || 'Özel Karışımım';
+        const safeLabel = escapeHtml(labelDisplay.slice(0, 18));
+
+        return `
+          <svg viewBox="0 0 180 214" class="w-full h-full drop-shadow-md" role="img" aria-label="Özel Karışık Kavanoz Önizlemesi">
+            <defs>
+              <clipPath id="clip_${uid}">
+                <path d="M56 64 L124 64 C132 64 138 74 138 88 L138 174 C138 188 128 196 114 196 L66 196 C52 196 42 188 42 174 L42 88 C42 74 48 64 56 64 Z"/>
+              </clipPath>
+              <linearGradient id="brine_${uid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${brine.colorTop}" stop-opacity="${brine.opacity}"/>
+                <stop offset="100%" stop-color="${brine.colorBot}" stop-opacity="${brine.opacity + 0.16}"/>
+              </linearGradient>
+              <linearGradient id="lid_${uid}" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#15381F"/>
+                <stop offset="40%" stop-color="#2D6A3E"/>
+                <stop offset="75%" stop-color="#1F4E2C"/>
+                <stop offset="100%" stop-color="#112E19"/>
+              </linearGradient>
+            </defs>
+
+            <g transform="translate(90, 108) scale(${scaleX}, ${scaleY}) translate(-90, -108)">
+              <ellipse cx="90" cy="203" rx="50" ry="7" fill="#24211D" fill-opacity="0.12"/>
+
+              <!-- Cam İçerik -->
+              <g clip-path="url(#clip_${uid})">
+                <rect x="40" y="64" width="100" height="134" fill="#FCF9F2"/>
+                ${layersSvg}
+                ${spiceOverlay}
+                <!-- Kurulum Suyu -->
+                <rect x="40" y="79" width="100" height="120" fill="url(#brine_${uid})"/>
+                <ellipse cx="90" cy="79" rx="46" ry="4" fill="#FFFFFF" fill-opacity="0.4"/>
+                <!-- Cam Yansımaları -->
+                <path d="M50 86 L50 176" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-opacity="0.45"/>
+                <path d="M130 92 L130 172" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.28"/>
+              </g>
+
+              <!-- Kavanoz Çizgisi -->
+              <path d="M56 64 L124 64 C132 64 138 74 138 88 L138 174 C138 188 128 196 114 196 L66 196 C52 196 42 188 42 174 L42 88 C42 74 48 64 56 64 Z"
+                fill="none" stroke="#24211D" stroke-opacity="0.25" stroke-width="2.2"/>
+
+              <rect x="57" y="54" width="66" height="11" rx="3" fill="#FFFFFF" fill-opacity="0.55" stroke="#24211D" stroke-opacity="0.2" stroke-width="1.6"/>
+
+              <!-- Özel Atölye Yeşil Kapağı + Altın Bant -->
+              <rect x="51" y="34" width="78" height="21" rx="6" fill="url(#lid_${uid})" stroke="#102C18" stroke-width="1.5"/>
+              <line x1="53" y1="48" x2="127" y2="48" stroke="#D99B26" stroke-width="2.5"/>
+
+              <!-- Canlı Etiket -->
+              <g transform="translate(49, 114)">
+                <rect width="82" height="46" rx="8" fill="#FAF7F0" stroke="#D99B26" stroke-width="1.5" filter="drop-shadow(0px 2px 4px rgba(36,33,29,0.14))"/>
+                <rect width="82" height="8" rx="3" fill="#1F4E2C"/>
+                <text x="41" y="21" text-anchor="middle" font-family="Playfair Display, serif" font-size="8.5" font-weight="700" fill="#1F4E2C">Kıtır Küp Atölye</text>
+                <text x="41" y="33" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="800" fill="#24211D">${safeLabel}</text>
+                <text x="41" y="42" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="6" font-weight="600" fill="#8A8175">${sizeId === '2kg' ? '2 KG' : '1 KG'} • ${brine.label.toUpperCase()}</text>
+              </g>
+            </g>
+          </svg>
+        `;
+      }
+
+      // Atölye kavanozunda her bir malzeme için katman SVG çizimi
+      function drawBuilderIngredientBand(ingId, yMid, bandH) {
+        const h = Math.max(18, Math.min(34, bandH * 0.92));
+        switch (ingId) {
+          case 'kornison':
+            return `
+              <rect x="46" y="${yMid - h/2}" width="26" height="${h}" rx="10" transform="rotate(-8 59 ${yMid})" fill="#337931" stroke="#1E4D1D" stroke-width="1.3"/>
+              <rect x="76" y="${yMid - h/2 - 2}" width="28" height="${h}" rx="10" transform="rotate(6 90 ${yMid})" fill="#469240" stroke="#235721" stroke-width="1.3"/>
+              <rect x="106" y="${yMid - h/2}" width="26" height="${h}" rx="10" transform="rotate(-5 119 ${yMid})" fill="#2E6F2C" stroke="#1B461A" stroke-width="1.3"/>
+              <circle cx="88" cy="${yMid}" r="1.5" fill="#7CD16D"/>
+              <circle cx="58" cy="${yMid - 2}" r="1.5" fill="#7CD16D"/>
+            `;
+          case 'havuc':
+            return `
+              <circle cx="58" cy="${yMid}" r="${h * 0.48}" fill="#E87A2C" stroke="#BF5A14" stroke-width="1.4"/>
+              <circle cx="58" cy="${yMid}" r="${h * 0.22}" fill="#F8AD66"/>
+              <circle cx="90" cy="${yMid - 2}" r="${h * 0.5}" fill="#F08838" stroke="#C46017" stroke-width="1.4"/>
+              <circle cx="90" cy="${yMid - 2}" r="${h * 0.23}" fill="#FAC182"/>
+              <circle cx="120" cy="${yMid + 1}" r="${h * 0.46}" fill="#E27123" stroke="#B85311" stroke-width="1.4"/>
+              <circle cx="120" cy="${yMid + 1}" r="${h * 0.2}" fill="#F7A75E"/>
+            `;
+          case 'lahana':
+            return `
+              <path d="M42 ${yMid - h/2} Q68 ${yMid - h*0.7} 94 ${yMid - h/2} Q116 ${yMid - h*0.3} 138 ${yMid - h/2} L138 ${yMid + h/2} L42 ${yMid + h/2} Z" fill="#EBF0DC" stroke="#C5CEB2" stroke-width="1.2"/>
+              <path d="M46 ${yMid} Q78 ${yMid - 6} 106 ${yMid + 2} Q122 ${yMid + 6} 134 ${yMid - 2}" stroke="#CBD5B6" stroke-width="2.2" fill="none"/>
+              <path d="M48 ${yMid + 6} Q88 ${yMid + 11} 132 ${yMid + 5}" stroke="#D7E0C5" stroke-width="1.6" fill="none"/>
+            `;
+          case 'yesil_domates':
+            return `
+              <circle cx="62" cy="${yMid}" r="${h * 0.52}" fill="#76AC40" stroke="#4D7824" stroke-width="1.5"/>
+              <circle cx="92" cy="${yMid + 1}" r="${h * 0.5}" fill="#86BC4E" stroke="#538028" stroke-width="1.5"/>
+              <circle cx="120" cy="${yMid - 1}" r="${h * 0.48}" fill="#6DA339" stroke="#477020" stroke-width="1.5"/>
+              <path d="M88 ${yMid - 4} Q92 ${yMid - 1} 96 ${yMid - 4}" stroke="#3F661C" stroke-width="1.6" fill="none"/>
+            `;
+          case 'kelek':
+            return `
+              <ellipse cx="64" cy="${yMid}" rx="20" ry="${h * 0.44}" fill="#B7D77B" stroke="#759B3E" stroke-width="1.4"/>
+              <path d="M50 ${yMid} Q64 ${yMid + 4} 78 ${yMid}" stroke="#84AA49" stroke-width="1.5" fill="none"/>
+              <ellipse cx="114" cy="${yMid}" rx="21" ry="${h * 0.45}" fill="#C1DF87" stroke="#759B3E" stroke-width="1.4"/>
+              <path d="M98 ${yMid} Q114 ${yMid - 4} 130 ${yMid}" stroke="#84AA49" stroke-width="1.5" fill="none"/>
+            `;
+          case 'sarimsak':
+            return `
+              <ellipse cx="58" cy="${yMid}" rx="12" ry="${h * 0.36}" transform="rotate(-12 58 ${yMid})" fill="#F8F0DA" stroke="#D5C59E" stroke-width="1.3"/>
+              <ellipse cx="88" cy="${yMid + 1}" rx="13" ry="${h * 0.38}" transform="rotate(8 88 ${yMid})" fill="#F5EACF" stroke="#D1C096" stroke-width="1.3"/>
+              <ellipse cx="118" cy="${yMid - 1}" rx="12" ry="${h * 0.36}" transform="rotate(-16 118 ${yMid})" fill="#F8F0DA" stroke="#D5C59E" stroke-width="1.3"/>
+            `;
+          case 'cin_biber':
+            return `
+              <path d="M48 ${yMid - 4} Q64 ${yMid - 12} 76 ${yMid + 4} Q62 ${yMid + 10} 48 ${yMid - 4} Z" fill="#C83E2B" stroke="#851E10" stroke-width="1.2"/>
+              <path d="M78 ${yMid + 4} Q94 ${yMid - 10} 108 ${yMid - 2} Q94 ${yMid + 10} 78 ${yMid + 4} Z" fill="#D9452E" stroke="#851E10" stroke-width="1.2"/>
+              <path d="M106 ${yMid - 4} Q120 ${yMid - 11} 132 ${yMid + 4} Q118 ${yMid + 10} 106 ${yMid - 4} Z" fill="#B83220" stroke="#7A1A0E" stroke-width="1.2"/>
+            `;
+          case 'karnabahar':
+            return `
+              <g fill="#F8F3E8" stroke="#D9CEB7" stroke-width="1.2">
+                <circle cx="58" cy="${yMid}" r="10"/><circle cx="67" cy="${yMid - 3}" r="8"/>
+                <circle cx="88" cy="${yMid + 1}" r="11"/><circle cx="98" cy="${yMid - 3}" r="9"/>
+                <circle cx="118" cy="${yMid}" r="10"/><circle cx="126" cy="${yMid + 2}" r="7"/>
+              </g>
+            `;
+          default:
+            return '';
+        }
+      }
+
+      // Hero Bölümü 3'lü Butik Raf Görseli
+      function renderHeroShowcase() {
+        const container = document.getElementById('heroShowcaseSvg');
+        if (!container) return;
+        container.innerHTML = `
+          <svg viewBox="0 0 420 225" class="w-full max-w-lg h-auto" role="img" aria-label="Kıtır Küp Ev Yapımı Turşu Kavanozları">
+            <!-- Sol Kavanoz: Kırmızı Pancar -->
+            <g transform="translate(8, 28) scale(0.84)">
+              ${createStandardJarInner('pancar', 'Kırmızı Pancar', false)}
+            </g>
+            <!-- Sağ Kavanoz: Jalapeno -->
+            <g transform="translate(260, 28) scale(0.84)">
+              ${createStandardJarInner('jalapeno', 'Jalapeno & Cin', false)}
+            </g>
+            <!-- Orta Ana Kavanoz: Kıtır Kornişon -->
+            <g transform="translate(120, 6) scale(1.0)">
+              ${createStandardJarInner('kornison', 'Kıtır Kornişon', false)}
+            </g>
+          </svg>
+        `;
+      }
+
+      /* ---------------------------------------------------------
+         4. YARDIMCI FONKSİYONLAR
+      ---------------------------------------------------------- */
+      function formatTL(num) {
+        return `${Math.round(num).toLocaleString('tr-TR')} TL`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderSpiceBadge(level, text) {
+        if (level === 0) {
+          return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-pickle bg-pickle-soft px-2 py-0.5 rounded-full">🌿 ${text}</span>`;
+        }
+        const peppers = '🌶️'.repeat(level);
+        return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-chili bg-chili-soft px-2 py-0.5 rounded-full">${peppers} ${text}</span>`;
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        const colors = type === 'error'
+          ? 'bg-chili text-linen border-chili-dark'
+          : type === 'info'
+            ? 'bg-espresso text-linen border-espresso'
+            : 'bg-pickle text-linen border-pickle-dark';
+
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-boutique-lg text-xs sm:text-sm font-semibold animate-pop-in ${colors}`;
+        toast.innerHTML = `
+          <span>${type === 'error' ? '⚠️' : type === 'info' ? '✨' : '🥒'}</span>
+          <span>${escapeHtml(message)}</span>
+        `;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'all 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 3000);
+      }
+
+      // iFrame uyumlu pano kopyalama (execCommand)
+      function copyTextSafe(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(`"${text}" kupon kodu kopyalandı! Sepette kullanabilirsiniz.`, 'info');
+        } catch (err) {
+          showToast(`Kupon kodunuz: ${text}`, 'info');
+        }
+      }
+
+      /* ---------------------------------------------------------
+         5. ÜRÜN KATALOĞU RENDER & FİLTRELEME
+      ---------------------------------------------------------- */
+      function renderCategories() {
+        const container = document.getElementById('categoryFilters');
+        container.innerHTML = CATEGORIES.map(cat => {
+          const active = state.activeCategory === cat.id;
+          return `
+            <button type="button" data-cat="${cat.id}"
+              class="category-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                active
+                  ? 'bg-pickle text-linen shadow-sm'
+                  : 'bg-linen text-espresso-muted hover:bg-linen-dark hover:text-espresso border border-espresso/10'
+              }">
+              ${cat.label}
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.category-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeCategory = btn.dataset.cat;
+            renderCategories();
+            renderProducts();
+          });
+        });
+      }
+
+      function getFilteredProducts() {
+        const q = state.searchQuery.trim().toLowerCase();
+        let list = PRODUCTS.filter(p => {
+          const matchCat = state.activeCategory === 'all' || p.category === state.activeCategory;
+          const matchSearch = !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q) ||
+            p.ingredients.toLowerCase().includes(q);
+          return matchCat && matchSearch;
+        });
+
+        // Sıralama
+        if (state.sortBy === 'price-asc') {
+          list.sort((a, b) => a.sizes[state.selectedSizes[a.id]].price - b.sizes[state.selectedSizes[b.id]].price);
+        } else if (state.sortBy === 'price-desc') {
+          list.sort((a, b) => b.sizes[state.selectedSizes[b.id]].price - a.sizes[state.selectedSizes[a.id]].price);
+        } else if (state.sortBy === 'spice-desc') {
+          list.sort((a, b) => b.spiceLevel - a.spiceLevel);
+        }
+        return list;
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById('productGrid');
+        const emptyState = document.getElementById('emptyCatalogState');
+        const statusBar = document.getElementById('searchStatusBar');
+        const list = getFilteredProducts();
+
+        // Arama bilgi çubuğu
+        if (state.searchQuery.trim()) {
+          statusBar.classList.remove('hidden');
+          document.getElementById('searchQueryText').textContent = state.searchQuery.trim();
+          document.getElementById('searchCountText').textContent = list.length;
+        } else {
+          statusBar.classList.add('hidden');
+        }
+
+        if (list.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        grid.innerHTML = list.map(product => {
+          const activeSizeIdx = state.selectedSizes[product.id] ?? 1;
+          const currentSize = product.sizes[activeSizeIdx];
+
+          const badgesHtml = product.badges.map(b => {
+            const toneClass = b.tone === 'chili'
+              ? 'bg-chili text-linen'
+              : b.tone === 'mustard'
+                ? 'bg-mustard text-espresso'
+                : 'bg-pickle text-linen';
+            return `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wide ${toneClass}">${b.text}</span>`;
+          }).join('');
+
+          const sizeButtonsHtml = product.sizes.map((s, idx) => {
+            const isSelected = idx === activeSizeIdx;
+            return `
+              <button type="button" data-action="select-size" data-id="${product.id}" data-size-idx="${idx}"
+                class="flex-1 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  isSelected
+                    ? 'bg-pickle text-linen shadow-sm'
+                    : 'bg-linen text-espresso-muted hover:bg-linen-dark'
+                }">
+                ${s.label}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <article class="group bg-linen/50 hover:bg-white rounded-3xl border border-espresso/10 hover:border-pickle/30 shadow-sm hover:shadow-boutique-lg transition-all duration-300 flex flex-col overflow-hidden">
+              <!-- Kavanoz Görsel Alanı -->
+              <div class="relative pt-5 pb-3 px-4 bg-gradient-to-b from-linen to-white flex flex-col items-center">
+                <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 z-10">
+                  ${badgesHtml}
+                </div>
+                <button type="button" data-action="open-detail" data-id="${product.id}"
+                  class="mt-4 group-hover:scale-105 transition-transform duration-300 cursor-pointer focus:outline-none"
+                  aria-label="${product.name} detaylarını gör">
+                  ${renderProductSvg(product, 'w-40 h-44 sm:w-44 sm:h-48')}
+                </button>
+              </div>
+
+              <!-- Ürün Bilgileri -->
+              <div class="p-5 pt-2 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    ${renderSpiceBadge(product.spiceLevel, product.spiceText)}
+                    <div class="inline-flex items-center gap-1 text-xs font-bold text-espresso">
+                      <span class="text-mustard">★</span>
+                      <span>${product.rating.toFixed(1)}</span>
+                      <span class="text-espresso-subtle font-normal">(${product.reviews})</span>
+                    </div>
+                  </div>
+
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-espresso leading-snug group-hover:text-pickle transition">
+                    <button type="button" data-action="open-detail" data-id="${product.id}" class="text-left cursor-pointer">
+                      ${product.name}
+                    </button>
+                  </h3>
+
+                  <p class="text-xs sm:text-sm text-espresso-muted mt-1.5 line-clamp-2 leading-relaxed">
+                    ${product.description}
+                  </p>
+                </div>
+
+                <!-- Boyut Seçici & Fiyat & Butonlar -->
+                <div class="space-y-3 pt-2 border-t border-espresso/10">
+                  <div>
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-espresso-subtle mb-1.5">
+                      <span>Gramaj Seçimi</span>
+                      <span class="font-serif text-lg font-extrabold text-pickle">${formatTL(currentSize.price)}</span>
+                    </div>
+                    <div class="flex gap-1.5 bg-white p-1 rounded-xl border border-espresso/10">
+                      ${sizeButtonsHtml}
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-5 gap-2">
+                    <button type="button" data-action="open-detail" data-id="${product.id}"
+                      class="col-span-2 py-2.5 rounded-xl bg-white border border-espresso/15 text-espresso text-xs font-bold hover:border-pickle hover:text-pickle transition cursor-pointer">
+                      Detay
+                    </button>
+                    <button type="button" data-action="add-to-cart" data-id="${product.id}"
+                      class="col-span-3 py-2.5 rounded-xl bg-pickle text-linen text-xs font-bold hover:bg-pickle-dark active:scale-[0.98] transition shadow-sm cursor-pointer inline-flex items-center justify-center gap-1.5">
+                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                      </svg>
+                      Sepete Ekle
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      /* ---------------------------------------------------------
+         6. ÜRÜN DETAY MODALI
+      ---------------------------------------------------------- */
+      let modalProductId = null;
+      let modalSizeIdx = 1;
+      let modalQty = 1;
+
+      function openProductModal(productId) {
+        const product = PRODUCTS.find(p => p.id === productId);
+        if (!product) return;
+
+        modalProductId = productId;
+        modalSizeIdx = state.selectedSizes[productId] ?? 1;
+        modalQty = 1;
+
+        renderProductModalContent();
+        const modal = document.getElementById('productModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeProductModal() {
+        const modal = document.getElementById('productModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function renderProductModalContent() {
+        const product = PRODUCTS.find(p => p.id === modalProductId);
+        if (!product) return;
+        const sizeObj = product.sizes[modalSizeIdx];
+
+        const body = document.getElementById('productModalBody');
+        body.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start">
+            <!-- Sol Kavanoz Önizleme -->
+            <div class="md:col-span-5 bg-gradient-to-b from-linen to-mustard-soft/50 rounded-3xl p-6 flex flex-col items-center justify-center border border-espresso/10">
+              ${renderProductSvg(product, 'w-48 h-56')}
+              <div class="mt-3 flex flex-wrap justify-center gap-1.5">
+                ${product.badges.map(b => `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white border border-espresso/10 text-espresso">${b.text}</span>`).join('')}
+              </div>
+            </div>
+
+            <!-- Sağ Detaylar -->
+            <div class="md:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                ${renderSpiceBadge(product.spiceLevel, product.spiceText)}
+                <span class="text-xs font-bold text-espresso">
+                  <span class="text-mustard">★</span> ${product.rating.toFixed(1)} (${product.reviews} değerlendirme)
+                </span>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-tight">${product.name}</h3>
+              <p class="text-sm text-espresso-muted leading-relaxed">${product.description}</p>
+
+              <!-- Boyut Seçimi -->
+              <div>
+                <span class="block text-xs font-bold text-espresso mb-2">Kavanoz Boyutu</span>
+                <div class="grid grid-cols-3 gap-2">
+                  ${product.sizes.map((s, idx) => `
+                    <button type="button" data-modal-size="${idx}"
+                      class="py-2 px-3 rounded-xl border-2 text-center transition cursor-pointer ${
+                        idx === modalSizeIdx
+                          ? 'border-pickle bg-pickle-soft text-pickle-dark'
+                          : 'border-espresso/10 bg-white text-espresso-muted hover:border-espresso/30'
+                      }">
+                      <div class="text-xs font-extrabold">${s.label}</div>
+                      <div class="text-xs font-semibold mt-0.5">${formatTL(s.price)}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Detay Bilgi Kutuları -->
+              <div class="space-y-2.5 text-xs bg-linen rounded-2xl p-4 border border-espresso/10">
+                <div>
+                  <strong class="text-pickle block mb-0.5">🌿 İçindekiler:</strong>
+                  <span class="text-espresso-muted">${product.ingredients}</span>
+                </div>
+                <div class="pt-2 border-t border-espresso/10">
+                  <strong class="text-pickle block mb-0.5">🏺 Fermantasyon Yöntemi:</strong>
+                  <span class="text-espresso-muted">${product.fermentation}</span>
+                </div>
+                <div class="pt-2 border-t border-espresso/10">
+                  <strong class="text-pickle block mb-0.5">🍽️ Neyle İyi Gider?</strong>
+                  <span class="text-espresso-muted">${product.pairing}</span>
+                </div>
+                <div class="pt-2 border-t border-espresso/10">
+                  <strong class="text-pickle block mb-0.5">❄️ Saklama Koşulları:</strong>
+                  <span class="text-espresso-muted">${product.storage}</span>
+                </div>
+              </div>
+
+              <!-- Adet & Sepete Ekle -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <div class="inline-flex items-center rounded-xl border border-espresso/15 bg-linen">
+                  <button type="button" id="modalQtyMinus" class="w-10 h-11 font-bold text-lg text-espresso hover:text-pickle cursor-pointer">−</button>
+                  <span id="modalQtyVal" class="w-8 text-center font-bold text-sm">${modalQty}</span>
+                  <button type="button" id="modalQtyPlus" class="w-10 h-11 font-bold text-lg text-espresso hover:text-pickle cursor-pointer">+</button>
+                </div>
+
+                <button type="button" id="modalAddCartBtn"
+                  class="flex-1 py-3 px-5 rounded-xl bg-pickle text-linen font-bold text-sm hover:bg-pickle-dark active:scale-[0.99] transition shadow-md cursor-pointer">
+                  Sepete Ekle • ${formatTL(sizeObj.price * modalQty)}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Modal içi olay dinleyicileri
+        body.querySelectorAll('[data-modal-size]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            modalSizeIdx = Number(btn.dataset.modalSize);
+            state.selectedSizes[modalProductId] = modalSizeIdx;
+            renderProductModalContent();
+            renderProducts();
+          });
+        });
+
+        document.getElementById('modalQtyMinus').addEventListener('click', () => {
+          if (modalQty > 1) { modalQty -= 1; renderProductModalContent(); }
+        });
+        document.getElementById('modalQtyPlus').addEventListener('click', () => {
+          if (modalQty < 20) { modalQty += 1; renderProductModalContent(); }
+        });
+        document.getElementById('modalAddCartBtn').addEventListener('click', () => {
+          addProductToCart(modalProductId, modalSizeIdx, modalQty);
+          closeProductModal();
+        });
+      }
+
+      /* ---------------------------------------------------------
+         7. İNTERAKTİF "KENDİ KAVANOZUNU HAZIRLA" ATÖLYESİ
+      ---------------------------------------------------------- */
+      function calculateCustomJarPrice() {
+        const sizeObj = BUILDER_SIZES.find(s => s.id === state.builder.sizeId) || BUILDER_SIZES[0];
+        const brineObj = BUILDER_BRINES.find(b => b.id === state.builder.brineId) || BUILDER_BRINES[0];
+        const spiceObj = BUILDER_SPICES.find(s => s.id === state.builder.spiceId) || BUILDER_SPICES[0];
+
+        const ingExtra = state.builder.ingredients.reduce((acc, id) => {
+          const item = BUILDER_INGREDIENTS.find(i => i.id === id);
+          return acc + (item ? item.extra : 0);
+        }, 0);
+
+        const multiplier = state.builder.sizeId === '2kg' ? 1.5 : 1;
+        return Math.round(sizeObj.basePrice + brineObj.extra + spiceObj.extra + ingExtra * multiplier);
+      }
+
+      function renderBuilder() {
+        // 1. Boyutlar
+        document.getElementById('builderSizeOptions').innerHTML = BUILDER_SIZES.map(s => {
+          const active = state.builder.sizeId === s.id;
+          return `
+            <button type="button" data-builder-size="${s.id}"
+              class="p-3.5 rounded-2xl border-2 text-left transition cursor-pointer ${
+                active ? 'border-pickle bg-pickle-soft' : 'border-espresso/10 bg-linen/50 hover:border-espresso/30'
+              }">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-espresso">${s.label}</span>
+                <span class="font-extrabold text-sm text-pickle">${formatTL(s.basePrice)}</span>
+              </div>
+              <span class="text-xs text-espresso-muted block mt-0.5">${s.subtitle}</span>
+            </button>
+          `;
+        }).join('');
+
+        // 2. Kurulum Suyu
+        document.getElementById('builderBrineOptions').innerHTML = BUILDER_BRINES.map(b => {
+          const active = state.builder.brineId === b.id;
+          return `
+            <button type="button" data-builder-brine="${b.id}"
+              class="p-3 rounded-2xl border-2 text-left transition cursor-pointer ${
+                active ? 'border-pickle bg-pickle-soft' : 'border-espresso/10 bg-linen/50 hover:border-espresso/30'
+              }">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="w-4 h-4 rounded-full border border-espresso/20 shrink-0" style="background: linear-gradient(135deg, ${b.colorTop}, ${b.colorBot})"></span>
+                <span class="font-bold text-xs sm:text-sm text-espresso">${b.label}</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-espresso-muted">
+                <span>${b.note}</span>
+                <strong class="text-pickle">${b.extra > 0 ? '+' + b.extra + ' TL' : 'Dahil'}</strong>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        // 3. Acılık Seviyesi
+        document.getElementById('builderSpiceOptions').innerHTML = BUILDER_SPICES.map(sp => {
+          const active = state.builder.spiceId === sp.id;
+          const icon = sp.chilis === 0 ? '🌿' : '🌶️'.repeat(sp.chilis);
+          return `
+            <button type="button" data-builder-spice="${sp.id}"
+              class="py-3 px-2.5 rounded-2xl border-2 text-center transition cursor-pointer ${
+                active ? 'border-chili bg-chili-soft text-chili-dark' : 'border-espresso/10 bg-linen/50 text-espresso hover:border-espresso/30'
+              }">
+              <div class="text-sm mb-0.5">${icon}</div>
+              <div class="text-xs font-bold">${sp.label}</div>
+              <div class="text-[10px] text-espresso-subtle">${sp.extra > 0 ? '+' + sp.extra + ' TL' : 'Standart'}</div>
+            </button>
+          `;
+        }).join('');
+
+        // 4. Malzemeler
+        const selectedCount = state.builder.ingredients.length;
+        document.getElementById('ingredientCounterBadge').textContent = `${selectedCount} / 4 Seçildi`;
+
+        document.getElementById('builderIngredientOptions').innerHTML = BUILDER_INGREDIENTS.map(ing => {
+          const isSelected = state.builder.ingredients.includes(ing.id);
+          const isMaxed = !isSelected && selectedCount >= 4;
+          return `
+            <button type="button" data-builder-ing="${ing.id}"
+              class="p-2.5 rounded-xl border-2 text-left transition flex items-center gap-2 cursor-pointer ${
+                isSelected
+                  ? 'border-pickle bg-pickle text-linen shadow-sm'
+                  : isMaxed
+                    ? 'border-espresso/10 bg-linen/40 text-espresso-subtle opacity-55'
+                    : 'border-espresso/10 bg-white text-espresso hover:border-pickle/40'
+              }">
+              <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/15" style="background-color: ${ing.swatch}"></span>
+              <div class="leading-tight min-w-0">
+                <div class="text-xs font-bold truncate">${ing.label}</div>
+                <div class="text-[10px] ${isSelected ? 'text-linen/80' : 'text-espresso-subtle'}">
+                  ${ing.extra > 0 ? '+' + ing.extra + ' TL' : 'Dahil'}
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        // Önizleme ve Özet Güncelleme
+        const sizeObj = BUILDER_SIZES.find(s => s.id === state.builder.sizeId);
+        const brineObj = BUILDER_BRINES.find(b => b.id === state.builder.brineId);
+        const spiceObj = BUILDER_SPICES.find(s => s.id === state.builder.spiceId);
+        const ingNames = state.builder.ingredients.map(id => BUILDER_INGREDIENTS.find(i => i.id === id)?.label).filter(Boolean);
+
+        document.getElementById('builderSizeTag').textContent = sizeObj.label;
+        document.getElementById('builderSpiceTag').textContent = spiceObj.label;
+        document.getElementById('summaryBrine').textContent = brineObj.label;
+        document.getElementById('summaryIngredients').textContent = ingNames.length ? ingNames.join(', ') : 'En az 1 malzeme seçin';
+        document.getElementById('customJarPrice').textContent = formatTL(calculateCustomJarPrice());
+        document.getElementById('customJarPreview').innerHTML = renderCustomBuilderSvg();
+
+        // Olay dinleyicileri
+        document.querySelectorAll('[data-builder-size]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.builder.sizeId = btn.dataset.builderSize;
+            renderBuilder();
+          });
+        });
+
+        document.querySelectorAll('[data-builder-brine]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.builder.brineId = btn.dataset.builderBrine;
+            renderBuilder();
+          });
+        });
+
+        document.querySelectorAll('[data-builder-spice]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.builder.spiceId = btn.dataset.builderSpice;
+            renderBuilder();
+          });
+        });
+
+        document.querySelectorAll('[data-builder-ing]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.builderIng;
+            const exists = state.builder.ingredients.includes(id);
+            if (exists) {
+              state.builder.ingredients = state.builder.ingredients.filter(x => x !== id);
+            } else {
+              if (state.builder.ingredients.length >= 4) {
+                showToast('Bir kavanoza en fazla 4 farklı malzeme seçebilirsiniz.', 'error');
+                return;
+              }
+              state.builder.ingredients.push(id);
+            }
+            renderBuilder();
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------
+         8. ALIŞVERİŞ SEPETİ & HESAPLAMA MANTIĞI
+      ---------------------------------------------------------- */
+      function addProductToCart(productId, sizeIdx, qty = 1) {
+        const product = PRODUCTS.find(p => p.id === productId);
+        if (!product) return;
+        const sizeObj = product.sizes[sizeIdx];
+        const key = `${product.id}_${sizeObj.label}`;
+
+        const existing = state.cart.find(item => item.key === key);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          state.cart.push({
+            key,
+            isCustom: false,
+            productId: product.id,
+            name: product.name,
+            subtitle: `Boyut: ${sizeObj.label}`,
+            unitPrice: sizeObj.price,
+            qty,
+            visualType: product.visualType,
+            shortLabel: product.shortLabel
+          });
+        }
+
+        saveCart();
+        renderCart();
+        animateCartBadge();
+        showToast(`${product.name} (${sizeObj.label}) sepete eklendi!`);
+      }
+
+      function addCustomJarToCart() {
+        if (state.builder.ingredients.length === 0) {
+          showToast('Lütfen kavanozunuz için en az 1 malzeme seçin.', 'error');
+          return;
+        }
+
+        const sizeObj = BUILDER_SIZES.find(s => s.id === state.builder.sizeId);
+        const brineObj = BUILDER_BRINES.find(b => b.id === state.builder.brineId);
+        const spiceObj = BUILDER_SPICES.find(s => s.id === state.builder.spiceId);
+        const ingNames = state.builder.ingredients.map(id => BUILDER_INGREDIENTS.find(i => i.id === id)?.label).join(', ');
+        const customName = state.builder.customLabel.trim();
+        const price = calculateCustomJarPrice();
+
+        const key = `custom_${state.builder.sizeId}_${state.builder.brineId}_${state.builder.spiceId}_${state.builder.ingredients.slice().sort().join('-')}_${customName}`;
+
+        const existing = state.cart.find(item => item.key === key);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            key,
+            isCustom: true,
+            name: customName ? `Özel Kavanoz: "${customName}"` : 'Özel Karışık Kavanozum',
+            subtitle: `${sizeObj.id === '2kg' ? '2 kg' : '1 kg'} • ${brineObj.label} • ${spiceObj.label} • (${ingNames})`,
+            unitPrice: price,
+            qty: 1,
+            visualType: 'karisik',
+            shortLabel: customName ? customName.slice(0, 12) : 'Özel Karışım'
+          });
+        }
+
+        saveCart();
+        renderCart();
+        animateCartBadge();
+        openCartDrawer();
+        showToast('Özel karışık kavanozunuz sepete eklendi!');
+      }
+
+      function getCartTotals() {
+        const subtotal = state.cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+        const discount = state.appliedCoupon === VALID_COUPON ? Math.round(subtotal * COUPON_RATE) : 0;
+        const afterDiscount = Math.max(0, subtotal - discount);
+        const isFreeShipping = afterDiscount >= FREE_SHIPPING_THRESHOLD || subtotal === 0;
+        const shipping = subtotal === 0 ? 0 : (isFreeShipping ? 0 : SHIPPING_COST);
+        const total = afterDiscount + shipping;
+        const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        return { subtotal, discount, afterDiscount, isFreeShipping, shipping, total, totalItems };
+      }
+
+      function animateCartBadge() {
+        const badge = document.getElementById('cartBadge');
+        badge.classList.add('scale-125');
+        setTimeout(() => badge.classList.remove('scale-125'), 220);
+      }
+
+      function renderCart() {
+        const totals = getCartTotals();
+
+        // Header & Drawer rozetleri
+        document.getElementById('cartBadge').textContent = totals.totalItems;
+        document.getElementById('cartDrawerCount').textContent = `${totals.totalItems} ürün`;
+
+        // Ücretsiz kargo ilerleme çubuğu
+        const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - totals.afterDiscount);
+        const pct = Math.min(100, Math.round((totals.afterDiscount / FREE_SHIPPING_THRESHOLD) * 100));
+        document.getElementById('shippingProgressBar').style.width = `${pct}%`;
+        document.getElementById('shippingProgressPct').textContent = `${pct}%`;
+        document.getElementById('shippingProgressText').textContent = remaining === 0 && totals.subtotal > 0
+          ? '🎉 Tebrikler! Ücretsiz & kırılma garantili kargo kazandınız!'
+          : `Ücretsiz kargo için ${formatTL(remaining)} daha ekleyin`;
+
+        // Ürün Listesi
+        const listEl = document.getElementById('cartItemsContainer');
+        const footerEl = document.getElementById('cartFooter');
+
+        if (state.cart.length === 0) {
+          footerEl.classList.add('hidden');
+          listEl.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+              <div class="w-20 h-20 rounded-full bg-white border border-espresso/10 flex items-center justify-center text-4xl mb-4 shadow-sm">🫙</div>
+              <h4 class="font-serif text-xl font-bold text-espresso">Sepetiniz Henüz Boş</h4>
+              <p class="text-xs sm:text-sm text-espresso-muted mt-1.5 max-w-xs">
+                Çıtır kornişonlardan acılı jalapenolara, doğal ev yapımı turşularımızı keşfetmeye hemen başlayın!
+              </p>
+              <button type="button" id="emptyCartBrowseBtn"
+                class="mt-5 px-6 py-2.5 rounded-xl bg-pickle text-linen text-sm font-bold hover:bg-pickle-dark transition cursor-pointer">
+                Turşuları İncele
+              </button>
+            </div>
+          `;
+          document.getElementById('emptyCartBrowseBtn').addEventListener('click', () => {
+            closeCartDrawer();
+            document.getElementById('urunler').scrollIntoView({ behavior: 'smooth' });
+          });
+          return;
+        }
+
+        footerEl.classList.remove('hidden');
+
+        listEl.innerHTML = state.cart.map(item => {
+          const thumbSvg = item.visualType === 'tursu_suyu'
+            ? createJuiceBottleSvg(item.shortLabel, 'w-14 h-16')
+            : item.visualType === 'tadim_seti'
+              ? createTastingSetSvg('w-16 h-16')
+              : `<svg viewBox="0 0 180 212" class="w-14 h-16">${createStandardJarInner(item.visualType, item.shortLabel, false)}</svg>`;
+
+          return `
+            <div class="bg-white rounded-2xl p-3.5 border border-espresso/10 flex gap-3 items-center shadow-sm">
+              <div class="w-16 h-16 rounded-xl bg-linen flex items-center justify-center shrink-0 overflow-hidden">
+                ${thumbSvg}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h5 class="font-bold text-xs sm:text-sm text-espresso leading-snug">${escapeHtml(item.name)}</h5>
+                  <button type="button" data-cart-remove="${escapeHtml(item.key)}" aria-label="Ürünü sil"
+                    class="text-espresso-subtle hover:text-chili p-1 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-[11px] text-espresso-muted mt-0.5 leading-snug">${escapeHtml(item.subtitle)}</p>
+                <div class="flex items-center justify-between mt-2.5">
+                  <div class="inline-flex items-center rounded-lg border border-espresso/15 bg-linen">
+                    <button type="button" data-cart-dec="${escapeHtml(item.key)}" class="w-7 h-7 text-sm font-bold text-espresso hover:text-pickle cursor-pointer">−</button>
+                    <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+                    <button type="button" data-cart-inc="${escapeHtml(item.key)}" class="w-7 h-7 text-sm font-bold text-espresso hover:text-pickle cursor-pointer">+</button>
+                  </div>
+                  <span class="font-extrabold text-sm text-pickle">${formatTL(item.unitPrice * item.qty)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Fiyat satırları
+        document.getElementById('cartSubtotal').textContent = formatTL(totals.subtotal);
+        const discRow = document.getElementById('cartDiscountRow');
+        if (totals.discount > 0) {
+          discRow.classList.remove('hidden');
+          discRow.classList.add('flex');
+          document.getElementById('cartDiscountAmount').textContent = `-${formatTL(totals.discount)}`;
+        } else {
+          discRow.classList.add('hidden');
+          discRow.classList.remove('flex');
+        }
+
+        const shipEl = document.getElementById('cartShipping');
+        if (totals.shipping === 0) {
+          shipEl.textContent = 'Ücretsiz';
+          shipEl.className = 'font-bold text-pickle';
+        } else {
+          shipEl.textContent = formatTL(totals.shipping);
+          shipEl.className = 'font-semibold text-espresso';
+        }
+
+        document.getElementById('cartTotal').textContent = formatTL(totals.total);
+
+        // Sepet içi buton olayları
+        listEl.querySelectorAll('[data-cart-inc]').forEach(btn => {
+          btn.addEventListener('click', () => updateCartQty(btn.dataset.cartInc, 1));
+        });
+        listEl.querySelectorAll('[data-cart-dec]').forEach(btn => {
+          btn.addEventListener('click', () => updateCartQty(btn.dataset.cartDec, -1));
+        });
+        listEl.querySelectorAll('[data-cart-remove]').forEach(btn => {
+          btn.addEventListener('click', () => removeCartItem(btn.dataset.cartRemove));
+        });
+      }
+
+      function updateCartQty(key, delta) {
+        const idx = state.cart.findIndex(i => i.key === key);
+        if (idx === -1) return;
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) {
+          state.cart.splice(idx, 1);
+        }
+        saveCart();
+        renderCart();
+      }
+
+      function removeCartItem(key) {
+        state.cart = state.cart.filter(i => i.key !== key);
+        saveCart();
+        renderCart();
+        showToast('Ürün sepetten çıkarıldı.', 'info');
+      }
+
+      function openCartDrawer() {
+        const overlay = document.getElementById('cartOverlay');
+        const drawer = document.getElementById('cartDrawer');
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeCartDrawer() {
+        const overlay = document.getElementById('cartOverlay');
+        const drawer = document.getElementById('cartDrawer');
+        drawer.classList.add('translate-x-full');
+        document.body.style.overflow = '';
+        setTimeout(() => overlay.classList.add('hidden'), 280);
+      }
+
+      /* ---------------------------------------------------------
+         9. KUPON & CHECKOUT MODALI
+      ---------------------------------------------------------- */
+      function applyCouponCode() {
+        const input = document.getElementById('couponInput');
+        const feedback = document.getElementById('couponFeedback');
+        const code = input.value.trim().toUpperCase();
+
+        feedback.classList.remove('hidden', 'text-pickle', 'text-chili');
+
+        if (!code) {
+          feedback.textContent = 'Lütfen bir kupon kodu giriniz.';
+          feedback.classList.add('text-chili');
+          return;
+        }
+
+        if (code === VALID_COUPON) {
+          state.appliedCoupon = VALID_COUPON;
+          saveCart();
+          renderCart();
+          feedback.textContent = '🎉 KITIR15 uygulandı! Sepetinizde %15 indirim aktif.';
+          feedback.classList.add('text-pickle', 'font-bold');
+          showToast('KITIR15 kuponu ile %15 indirim uygulandı!');
+        } else {
+          feedback.textContent = `Geçersiz kupon kodu ("${code}"). İlk sipariş indirimi için KITIR15 kodunu deneyin.`;
+          feedback.classList.add('text-chili', 'font-semibold');
+          showToast('Geçersiz kupon kodu girdiniz.', 'error');
+        }
+      }
+
+      function openCheckoutModal() {
+        if (state.cart.length === 0) return;
+        closeCartDrawer();
+
+        const totals = getCartTotals();
+        document.getElementById('checkoutSummaryTotal').textContent = formatTL(totals.total);
+        document.getElementById('checkoutSummaryList').innerHTML = state.cart.map(item =>
+          `<div class="flex justify-between gap-2">
+            <span class="truncate">${item.qty}x ${escapeHtml(item.name)}</span>
+            <strong class="shrink-0 text-espresso">${formatTL(item.unitPrice * item.qty)}</strong>
+          </div>`
+        ).join('') + (totals.discount > 0
+          ? `<div class="flex justify-between text-pickle font-bold pt-1"><span>Kupon (KITIR15)</span><span>-${formatTL(totals.discount)}</span></div>`
+          : '') + `<div class="flex justify-between pt-1"><span>Kargo</span><span>${totals.shipping === 0 ? 'Ücretsiz' : formatTL(totals.shipping)}</span></div>`;
+
+        document.getElementById('checkoutFormView').classList.remove('hidden');
+        document.getElementById('checkoutSuccessView').classList.add('hidden');
+        document.getElementById('checkoutError').classList.add('hidden');
+
+        const modal = document.getElementById('checkoutModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCheckoutModal() {
+        const modal = document.getElementById('checkoutModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function handleCheckoutSubmit(e) {
+        e.preventDefault();
+        const name = document.getElementById('coName').value.trim();
+        const phone = document.getElementById('coPhone').value.trim();
+        const address = document.getElementById('coAddress').value.trim();
+        const payment = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'card';
+        const errBox = document.getElementById('checkoutError');
+
+        if (name.length < 3 || phone.length < 10 || address.length < 10) {
+          errBox.textContent = 'Lütfen ad-soyad, geçerli bir telefon numarası ve açık teslimat adresini eksiksiz doldurun.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        if (payment === 'card') {
+          const cardNum = document.getElementById('coCardNumber').value.replace(/\s+/g, '');
+          const exp = document.getElementById('coCardExp').value.trim();
+          const cvv = document.getElementById('coCardCvv').value.trim();
+          if (cardNum.length < 12 || exp.length < 4 || cvv.length < 3) {
+            errBox.textContent = 'Lütfen kart numarası, son kullanma tarihi ve CVV alanlarını doldurun (veya Kapıda Ödeme seçin).';
+            errBox.classList.remove('hidden');
+            return;
+          }
+        }
+
+        errBox.classList.add('hidden');
+        const totals = getCartTotals();
+        const orderCode = `#KK-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        document.getElementById('orderNumberDisplay').textContent = orderCode;
+        document.getElementById('orderCustomerDisplay').textContent = name;
+        document.getElementById('orderPaymentDisplay').textContent = payment === 'card' ? 'Kredi / Banka Kartı' : 'Kapıda Ödeme';
+        document.getElementById('orderTotalDisplay').textContent = formatTL(totals.total);
+
+        // Sepeti temizle
+        state.cart = [];
+        state.appliedCoupon = null;
+        saveCart();
+        renderCart();
+
+        document.getElementById('checkoutForm').reset();
+        document.getElementById('couponInput').value = '';
+        document.getElementById('couponFeedback').classList.add('hidden');
+        document.getElementById('checkoutFormView').classList.add('hidden');
+        document.getElementById('checkoutSuccessView').classList.remove('hidden');
+        showToast(`Siparişiniz alındı! Sipariş No: ${orderCode}`);
+      }
+
+      /* ---------------------------------------------------------
+         10. SSS AKORDEON
+      ---------------------------------------------------------- */
+      function renderFaq() {
+        const container = document.getElementById('faqContainer');
+        container.innerHTML = FAQ_DATA.map((item, idx) => `
+          <div class="accordion-item bg-linen rounded-2xl border border-espresso/10 overflow-hidden ${idx === 0 ? 'open' : ''}">
+            <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base text-espresso hover:text-pickle transition cursor-pointer">
+              <span>${item.q}</span>
+              <span class="accordion-icon w-7 h-7 rounded-full bg-white border border-espresso/10 flex items-center justify-center shrink-0 text-pickle font-extrabold transition-transform ${idx === 0 ? 'rotate-45' : ''}">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="px-5 pb-4 text-xs sm:text-sm text-espresso-muted leading-relaxed">
+                  ${item.a}
+                </p>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.accordion-trigger').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const parent = btn.closest('.accordion-item');
+            const isOpen = parent.classList.contains('open');
+            // Diğerlerini kapat (temiz akordeon deneyimi)
+            container.querySelectorAll('.accordion-item').forEach(el => {
+              el.classList.remove('open');
+              el.querySelector('.accordion-icon').classList.remove('rotate-45');
+            });
+            if (!isOpen) {
+              parent.classList.add('open');
+              parent.querySelector('.accordion-icon').classList.add('rotate-45');
+            }
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------
+         11. GENEL OLAY DİNLEYİCİLERİ & BAŞLATMA
+      ---------------------------------------------------------- */
+      function initEvents() {
+        // Duyuru bandı kupon kopyalama
+        document.getElementById('copyCouponTopBtn').addEventListener('click', () => copyTextSafe(VALID_COUPON));
+
+        // Mobil menü toggle
+        const mobileMenu = document.getElementById('mobileMenu');
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Canlı Arama (Masaüstü & Mobil senkronize)
+        const searchDesktop = document.getElementById('searchInputDesktop');
+        const searchMobile = document.getElementById('searchInputMobile');
+        const handleSearch = (val) => {
+          state.searchQuery = val;
+          if (searchDesktop.value !== val) searchDesktop.value = val;
+          if (searchMobile.value !== val) searchMobile.value = val;
+          renderProducts();
+        };
+        searchDesktop.addEventListener('input', e => handleSearch(e.target.value));
+        searchMobile.addEventListener('input', e => handleSearch(e.target.value));
+        searchDesktop.addEventListener('keydown', e => {
+          if (e.key === 'Enter') document.getElementById('urunler').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('clearSearchBtn').addEventListener('click', () => handleSearch(''));
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+          state.activeCategory = 'all';
+          handleSearch('');
+          renderCategories();
+        });
+
+        // Sıralama
+        document.getElementById('sortSelect').addEventListener('change', e => {
+          state.sortBy = e.target.value;
+          renderProducts();
+        });
+
+        // Ürün Grid Olay Delegasyonu
+        document.getElementById('productGrid').addEventListener('click', e => {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const action = btn.dataset.action;
+          const id = btn.dataset.id;
+
+          if (action === 'select-size') {
+            state.selectedSizes[id] = Number(btn.dataset.sizeIdx);
+            renderProducts();
+          } else if (action === 'open-detail') {
+            openProductModal(id);
+          } else if (action === 'add-to-cart') {
+            addProductToCart(id, state.selectedSizes[id] ?? 1, 1);
+          }
+        });
+
+        // Atölye Etiket & Sepete Ekle
+        document.getElementById('customLabelInput').addEventListener('input', e => {
+          state.builder.customLabel = e.target.value;
+          document.getElementById('customJarPreview').innerHTML = renderCustomBuilderSvg();
+        });
+        document.getElementById('addCustomJarBtn').addEventListener('click', addCustomJarToCart);
+
+        // Ürün Modalı Kapatma
+        document.getElementById('closeProductModalBtn').addEventListener('click', closeProductModal);
+        document.getElementById('productModal').addEventListener('click', e => {
+          if (e.target.id === 'productModal') closeProductModal();
+        });
+
+        // Sepet Çekmecesi Aç/Kapa
+        document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+        document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+        document.getElementById('cartOverlay').addEventListener('click', e => {
+          if (e.target.id === 'cartOverlay') closeCartDrawer();
+        });
+
+        // Kupon Uygula & Kaldır
+        document.getElementById('applyCouponBtn').addEventListener('click', applyCouponCode);
+        document.getElementById('couponInput').addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); applyCouponCode(); }
+        });
+        document.getElementById('removeCouponBtn').addEventListener('click', () => {
+          state.appliedCoupon = null;
+          document.getElementById('couponInput').value = '';
+          document.getElementById('couponFeedback').classList.add('hidden');
+          saveCart();
+          renderCart();
+          showToast('Kupon kodu kaldırıldı.', 'info');
+        });
+
+        // Checkout Aç/Kapa & Ödeme Tipi Geçişi
+        document.getElementById('openCheckoutBtn').addEventListener('click', openCheckoutModal);
+        document.getElementById('closeCheckoutModalBtn').addEventListener('click', closeCheckoutModal);
+        document.getElementById('finishOrderBtn').addEventListener('click', closeCheckoutModal);
+        document.getElementById('checkoutModal').addEventListener('click', e => {
+          if (e.target.id === 'checkoutModal') closeCheckoutModal();
+        });
+        document.getElementById('checkoutForm').addEventListener('submit', handleCheckoutSubmit);
+
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+          radio.addEventListener('change', e => {
+            const isCard = e.target.value === 'card';
+            document.getElementById('cardFieldsBox').classList.toggle('hidden', !isCard);
+            document.querySelectorAll('.payment-option-card').forEach(card => {
+              const checked = card.querySelector('input').checked;
+              card.classList.toggle('border-pickle', checked);
+              card.classList.toggle('bg-pickle-soft/50', checked);
+              card.classList.toggle('border-espresso/15', !checked);
+              card.classList.toggle('bg-white', !checked);
+            });
+          });
+        });
+
+        // Kart numarası otomatik boşluk formatı
+        document.getElementById('coCardNumber').addEventListener('input', e => {
+          const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+          e.target.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+        });
+        document.getElementById('coCardExp').addEventListener('input', e => {
+          const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+          e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+        });
+
+        // Bülten Formu
+        document.getElementById('newsletterForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const emailInput = document.getElementById('newsletterEmail');
+          if (!emailInput.value.trim()) return;
+          emailInput.value = '';
+          showToast('Kiler bültenine kaydınız alındı! İlk siparişinizde KITIR15 kodunu kullanabilirsiniz.');
+        });
+
+        // Escape tuşu ile açık modal/çekmeceyi kapat
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            closeProductModal();
+            closeCheckoutModal();
+            closeCartDrawer();
+          }
+        });
+      }
+
+      // Uygulamayı Başlat
+      loadCart();
+      renderHeroShowcase();
+      renderCategories();
+      renderProducts();
+      renderBuilder();
+      renderFaq();
+      renderCart();
+      initEvents();
+    })();
+  </script>
+</body>
+</html>
